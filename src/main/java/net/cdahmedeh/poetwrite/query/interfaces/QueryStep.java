@@ -41,9 +41,6 @@ import java.util.function.Supplier;
  * - A preview. A tooltip that shows up when this step is currently highlighted.
  *   This could for example, be the pattern group that is selected, or
  *   the definition of a highlighted word.
- * - For the preview, multiple entries could be provided, to allow computing
- *   the different parts of the preview in different events. Allowing for async
- *   compute of different parts of the preview.
  *
  *  Very important, as the user steps through, parameters are stored based on
  *  user selections. As previous selections can affect the query. These
@@ -122,6 +119,23 @@ public abstract class QueryStep {
 
     public boolean hasParameters() {
         return parameters.has();
+    }
+
+    // What this step contributes to the parameters on its way down.
+    //
+    // resolve() puts these on THIS step first, then copies the whole lot onto
+    // the children. That's how the last step in the chain ends up holding
+    // everything the user picked along the way, without any step in the middle
+    // having to know about it.
+    //
+    // A step can have several, and a step with a command can have these too.
+    // The parameters are in place before the command runs, so a lookup can
+    // read what was just picked.
+    private final List<QuerySource> parameterSources = new ArrayList<>();
+
+    public QueryStep parameter(QuerySource source) {
+        parameterSources.add(source);
+        return this;
     }
 
     // This is like steps() but dynamic based on the result of a computation.
@@ -235,6 +249,16 @@ public abstract class QueryStep {
     // will call this to start building the tree.
     // WRAP IT IN A TASKBUS.
     public List<QueryStep> resolve() {
+        // Our own declared parameters first. Has to happen before the command
+        // runs, because a lookup command will want to read whatever was just
+        // picked. Nulls are skipped, see QuerySource.
+        for (QuerySource source : parameterSources) {
+            QueryParameter parameter = source.get(this);
+            if (parameter != null) {
+                getParameters().put(parameter);
+            }
+        }
+
         List<QueryStep> steps = new ArrayList<>(
                 hasCommand() ? getCommand().run(this) : getSteps());
 
