@@ -11,7 +11,7 @@ And maybe another trend that irks me a bit. PoetWrite is not a web app of any ki
 ## Status
 PoetWrite is still in an early stage of development with the beginnings of elementary analysis features. If you want to see what PoetWrite is already capable of, start with the included [unit tests](/src/test/java/net/cdahmedeh/poetwrite/test/).
 
-The current focus is on architecture and design, which is nearing completion. I spent almost a year designing it. The result was very rewarding and totally worth it, as implementing features is easy as inheriting a few interfaces. What's already done is the MVVM UI architecture, the asynchronous TaskBus system, subscribe-publish event style communication, inspired by micro-kernels. What's left is gutter display for the basic analyses, word hover for definitions and parts of speech, and the auto-complete system. There's some documentation below showing off how these parts are designed.
+The current focus is on architecture and design, which is nearing completion. I spent almost a year designing it. The result was very rewarding and totally worth it, as implementing features is easy as inheriting a few interfaces. What's already done is the MVVM UI architecture, auto-complete wizard handling, word hover, line and pattern hover, the asynchronous TaskBus system, subscribe-publish event style communication, inspired by micro-kernels.
 
 ## Documentation
 
@@ -35,11 +35,15 @@ The design is UX first, meaning that the user-experience dictates the design and
 
 As a technical writer, I believe that good documentation is part of the development process. Feel free to explore the ever-growing collection in the [documentation](/docs/) folder.
 
-## Very First Screenshots
+## PoetWrite in Action
 
-As the first iteration of early PoetWrite is coming to life, we can finally see PoetWrite taking shape in the real world! Look at the next section (with the wireframes) below to get an idea on how it will evolve further.
+As the first iteration of early PoetWrite is coming to life, we can finally see PoetWrite taking shape in the real world! 
 
-![PoetWrite Auto-Complete Screenshot](./assets/second-screenshot.png)
+This demonstrates PoetWrite's minimalist and very responsive editor. But along with powerful rhetorical analysis features, and an auto-complete wizard-style lexicographic assistance system.
+
+![PoetWrite Demo](./assets/poetwrite-demo.gif)
+
+A few things to take note of. First, notice how when a rhetorical analysis is being calculated, the fields in the popups are lazily loaded and filled when they're ready. This ensures that the UI is never blocking even when lots is going on, since everything is differed to the background thread. The auto-complete is totally dynamic, in fact, it is not fully loaded on invocation. Some of the analyses are still in-progress and there are a few hard-coded values for the demo.
 
 ## Wireframe Prototype
 This is how the PoetWrite idea was born.
