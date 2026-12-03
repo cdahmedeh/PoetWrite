@@ -68,6 +68,11 @@ public final class Strings {
     public static final String HOVER_REPEATS = "%d times, %s %s";
     public static final String HOVER_LINE = "line";
     public static final String HOVER_LINES = "lines";
+    // Shown in the empty editor until the first keystroke. The parts between
+    // asterisks are in italics and a pastel accent.
+    public static final String EDITOR_PROMPT =
+            "Start *typing* to speak your soul out, or press *Ctrl+Space* for a bit of inspiration...";
+
     public static final String HOVER_METER = "Meter";
     public static final String HOVER_STRESS = "Stress";
     public static final String HOVER_LINE_HEADING = "Line %d";

@@ -274,6 +274,7 @@ public final class MainWindow {
         editor.setText(newFile.text());
         editor.setCaretPosition(0);
         editor.discardAllEdits();
+        editor.promptIfEmpty();
         updateTitle();
     }
 

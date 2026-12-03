@@ -32,6 +32,8 @@ import org.fife.ui.rsyntaxtextarea.Token;
 import org.fife.ui.rsyntaxtextarea.TokenMakerFactory;
 
 import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Element;
 import java.awt.*;
@@ -61,6 +63,11 @@ public class EditorArea extends RSyntaxTextArea {
 
     private PoemAnalysis analysis = PoemAnalysis.EMPTY;
 
+    // Whether to show the welcome prompt in the empty editor. On at start and
+    // for a new poem; off for good once anything is typed, so erasing it all
+    // again doesn't bring it back.
+    private boolean prompting = true;
+
     public EditorArea() {
         super(ROWS, COLUMNS);
 
@@ -87,6 +94,28 @@ public class EditorArea extends RSyntaxTextArea {
         // own focusable ones, so they look like the gutter's.
         setUseFocusableTips(false);
         ToolTipManager.sharedInstance().registerComponent(this);
+
+        getDocument().addDocumentListener(new DocumentListener() {
+            @Override public void insertUpdate(DocumentEvent e) { stopPrompting(); }
+            @Override public void removeUpdate(DocumentEvent e) {}
+            @Override public void changedUpdate(DocumentEvent e) {}
+        });
+    }
+
+    /**
+     * Shows the welcome prompt while the editor stays empty: for a new poem.
+     * Call after setting its text, which turns the prompt off.
+     */
+    public void promptIfEmpty() {
+        prompting = getDocument().getLength() == 0;
+        repaint();
+    }
+
+    private void stopPrompting() {
+        if (prompting) {
+            prompting = false;
+            repaint();
+        }
     }
 
     private void setupSyntaxHighlighting() {
@@ -122,8 +151,52 @@ public class EditorArea extends RSyntaxTextArea {
         Graphics2D g2 = (Graphics2D) g.create();
         try {
             paintRhymeUnderlines(g2);
+            if (prompting && getDocument().getLength() == 0) paintPrompt(g2);
         } finally {
             g2.dispose();
+        }
+    }
+
+    /**
+     * The welcome prompt, where the first line would be: faded grey, with
+     * the parts between *asterisks* in italics and a pastel accent. It wraps
+     * at word boundaries like the text would.
+     */
+    private void paintPrompt(Graphics2D g2) {
+        Rectangle first;
+        try {
+            first = modelToView2D(0).getBounds();
+        } catch (BadLocationException e) {
+            return;
+        }
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        Font plain = getFont();
+        Font italic = plain.deriveFont(Font.ITALIC);
+        FontMetrics metrics = g2.getFontMetrics(plain);
+        int left = first.x;
+        int right = getWidth() - getInsets().right;
+        int x = left;
+        int baseline = first.y + metrics.getAscent();
+
+        String[] parts = Strings.EDITOR_PROMPT.split("\\*", -1);
+        for (int i = 0; i < parts.length; i++) {
+            boolean accent = i % 2 == 1;
+            Font font = accent ? italic : plain;
+            g2.setFont(font);
+            g2.setColor(accent ? Theme.EDITOR_PROMPT_ACCENT : Theme.EDITOR_PROMPT);
+            FontMetrics fm = g2.getFontMetrics(font);
+            // Word by word, keeping the spaces, so a line breaks between words.
+            for (String word : parts[i].split("(?<= )")) {
+                int width = fm.stringWidth(word);
+                if (x + width > right && x > left && !word.isBlank()) {
+                    x = left;
+                    baseline += getLineHeight();
+                    word = word.stripLeading();
+                    width = fm.stringWidth(word);
+                }
+                g2.drawString(word, x, baseline);
+                x += width;
+            }
         }
     }
 
