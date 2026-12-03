@@ -1,0 +1,8 @@
+frequency.tsv.gz contains word frequencies from wordfreq
+(https://github.com/rspeer/wordfreq) by Robyn Speer, converted by
+tools/export_lexicon.py.
+
+wordfreq's data is licensed under the Creative Commons Attribution-ShareAlike
+4.0 International license: https://creativecommons.org/licenses/by-sa/4.0/
+It includes data from Google Books Ngrams, Wikipedia, OpenSubtitles, SUBTLEX,
+Common Crawl, Reddit, Twitter and other sources; see wordfreq's README.

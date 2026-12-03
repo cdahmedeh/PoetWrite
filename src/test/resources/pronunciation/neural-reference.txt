@@ -1,0 +1,1633 @@
+# Output of the original Python g2p_en model for each word. NeuralG2pTest checks the Java port matches.
+aap	AA1 P
+aashiqui	AA2 SH IY1 K W IY0
+abdy	AE1 B D IY0
+abhidhamma	AE2 B HH IH0 D EY1 M AH0
+abrogates	AE1 B R AH0 G EY2 T S
+acland	AH0 K L AE1 N D
+acon	EY1 K AA2 N
+adelita	AH0 D EH1 L IH0 T AH0
+adewale	AH0 D UW1 W AA0 L
+adjei	AH0 JH IY1
+admi	AE1 D M IY0
+adminstration	AE2 D M IH0 S T R AE1 N SH AH0 N
+adtr	AE1 D T ER0
+advaita	AE0 D V EY1 T AH0
+aengus	EH1 NG G AH0 S
+aerators	EH1 R AH0 T ER0 Z
+aesthetica	EH0 S TH EH1 T IH0 K AH0
+aff	AE1 F
+africain	AE1 F R AH0 K EY2 N
+afrikaanse	AE2 F R AH0 K AA1 N AH0 S
+afros	AE1 F R OW0 Z
+afters	AE1 F T ER0 Z
+agda	AE1 G D AH0
+agonal	AE1 G AH0 N AA2 L
+agre	AE1 G R IY0
+aihl	EY1 L
+aircon	EH1 R K AH0 N
+airpark	EH1 R P AA2 R K
+airwatch	EH1 R W AA2 CH
+aise	AY1 Z
+aitor	EY1 T ER0
+aji	AA1 JH IY0
+akmal	AE1 K M AH0 L
+albayrak	AE0 L B IH1 R AH0 K
+alfresco	AE2 L F R EH1 F S K OW0
+algerie	AE1 L G ER0 IY0
+alghero	AE1 L G ER0 HH OW0
+alicante	AH0 L IH1 K AH0 N T
+allium	AE1 L IY0 AH0 M
+allogenic	AE2 L AH0 JH EH1 N IH0 K
+alosa	AH0 L OW1 S AH0
+aloy	AH0 L OY1
+altura	AA0 L T UH1 R AH0
+amenia	AH0 M IY1 N IY0 AH0
+amerikan	AH0 M EH1 R IH0 K AH0 N
+amora	AA1 M AO0 R AH0
+amoureux	AE1 M UH0 R OW0
+ampezzo	AA0 M P EH1 Z OW0
+anadromous	AE2 N AH0 D AA1 R AH0 M AH0 S
+analogically	AE2 N AH0 L AE1 JH IH0 K L IY0
+analyser	AE1 N AH0 L AY2 Z ER0
+anamnesis	AE2 N AH0 M AE1 N S IY0 Z
+anastasios	AE2 N AH0 S T EY1 S IY0 OW0 S
+anastrozole	AE1 N AH0 S T R OW2 S OW2 L
+anathemas	AE2 N AH0 TH EY1 M AH0 Z
+aneesa	AH0 N IY1 S AH0
+anganwadi	AE2 NG G AH0 N W AA1 D IY0
+angeliki	AE0 N JH EH1 L IH0 K IY0
+angga	AE1 NG G AH0
+anglicisms	AE1 NG G L IH0 S IH2 Z AH0 M
+anillo	AA0 N IH1 L OW0
+anisotropic	AE2 N IH0 S AH0 T R AA1 P IH0 K
+anit	AE1 N IH0 T
+annnnd	AE1 N D
+anns	AE1 N Z
+antagonizes	AE0 N T AE1 G AH0 N AY2 Z IH0 Z
+antiguan	AE0 N T IY1 G AH0 N
+antipsychotics	AE0 N T IH2 P AH0 S T AA1 F IH0 K S
+antonym	AE1 N T AH0 N IH2 M
+aorist	AO1 R IH0 S T
+appellee	AH0 P EH1 L IY0
+apprehends	AE2 P R IH0 HH EH1 N D Z
+approachability	AE2 P R AH0 CH AE1 B AH0 T IH0 L IY0
+arabesque	AA1 R AH0 B EH1 K S
+arcadis	AA1 R K AH0 D IH0 S
+arced	AA1 R S T
+archdeacons	AA1 R K D IY0 AA2 K S IH0 N Z
+archerfield	AA1 R K ER0 F IY2 L D
+argenteuil	AA1 R JH AH0 N T UW2 L
+arj	AA1 R JH
+armidale	AA1 R M IH0 D EY2 L
+arng	AA1 R NG
+artarmon	AA1 R T ER0 M AA2 N
+arundell	AA2 R AH1 N D AH0 L
+aryans	EH1 R IY0 AH0 N Z
+asama	AH0 S AA1 M AH0
+ashoke	AH0 SH OW1 K
+asli	AH0 S L IH1
+asmr	AE1 Z AH0 M ER0
+aspo	AE1 S P OW0
+assalam	AH0 S AE1 L AH0 M
+asser	AE1 S ER0
+astrologist	AE1 S T R AH0 L AA1 JH AH0 S T
+asuna	AH0 S UW1 N AH0
+asvab	AH0 S V AA1 B
+athist	AE1 TH IH0 S T
+atholl	AE1 TH AH0 L
+atma	AE1 T M AH0
+attalus	AE1 T AH0 L AH0 S
+atte	EY1 T
+attires	AH0 T AY1 ER0 Z
+augs	AO1 G Z
+ausa	AW1 S AH0
+austenitic	AO2 S T AH0 N IH1 T IH0 K
+autogenous	AO2 T AH0 G AA1 N AH0 S AH0 N
+avaible	EY1 V AH0 B AH0 L
+awesom	AH0 S IY1 M
+axler	AE1 K S L ER0
+ayano	AH0 Y AA1 N OW0
+ayisha	AY2 IY1 SH AH0
+ayliffe	EY1 L IH0 F
+ayumi	AH0 Y UW1 M IY0
+azarov	AE1 Z ER0 AA2 P
+azb	AE1 Z B
+azizah	AH0 Z IY1 T AH0
+azumi	AH0 Z UW1 M IY0
+babuji	B AA0 B UW1 ZH IY0
+babul	B AH0 B UW1 L
+bacco	B AA1 K OW0
+backdown	B AE1 K D AW2 N
+backlighting	B AE1 K L AY2 T IH0 NG
+badagry	B AE1 D AH0 G R IY0
+badiou	B AH0 D AY1 UW0
+baelor	B EY1 L ER0
+bambini	B AA0 M B IY1 N IY0
+bannermen	B AE1 N ER0 M AH0 N
+bannock	B AE1 N AH0 K
+baobabs	B OW1 B AE2 S
+barfly	B AA1 R F L IY0
+barleycorn	B AA1 R L IH0 K AA2 R N
+barristan	B AE1 R IH0 S T AH0 N
+bartholdi	B AA0 R TH OW1 L D IY0
+basicly	B AE1 S IH0 K L IY0
+basidiomycetes	B AE2 S IY0 D IY0 EY1 SH AH0 M AH0 S T
+bcw	B W AA1 K
+beatific	B IY0 T IY1 F IH0 K
+beehives	B IY1 HH AY2 V Z
+belas	B EH1 L AH0 S
+belemnites	B EH1 L AH0 M N AY2 T S
+belters	B EH1 L T ER0 Z
+bentgrass	B EH1 N T G R AE2 S
+beograd	B IY0 AA1 R G AH0 D
+bercow	B ER1 K OW0
+bergara	B ER0 G AA1 R AH0
+bergerac	B ER1 G R AE0 K
+berlinetta	B ER0 L IH1 N T AH0
+berryessa	B EH0 R IY1 S AH0
+berthoud	B ER1 TH AW2 T
+beter	B IY1 T ER0
+bew	B Y UW1
+bfn	B EH1 F N
+bfo	F OW1
+bhairava	B EH2 V AA0 R AA1 V AH0
+bhakts	B AE1 K T S
+bharu	B AA1 R UW0
+bhaskara	B AH0 S K AA1 R AH0
+bhaskaran	B AA1 S K ER0 AH0 N
+biathlon	B AY1 AH0 TH AH0 L
+bibo	B IY1 B OW0
+bidar	B AY1 D AA2 R
+bifunctional	B IH1 F N AH0 K SH AH0 N AH0 L
+bigass	B AY1 G AH0 S
+bigs	B IH1 G Z
+bilad	B IH1 L AH0 D
+binti	B IH1 N T IY0
+biobehavioral	B AY2 OW0 B AH0 HH EY1 V Y AH0 L
+biocon	B AY1 OW0 K AH0 N
+biodegradation	B AY2 OW0 D EH2 G R EY1 SH AH0 N AH0
+biographic	B AY2 OW0 G R AE1 F IH0 K
+biphasic	B IH0 F AA1 S IH0 K
+biretta	B ER0 EH1 T AH0
+biturbo	B IH0 T ER1 B OW0
+blackcap	B L AE1 K AE2 P
+blancpain	B L AE1 N P K EY2 N
+blige	B L AY1 JH
+bls	B L EH1 S
+bodak	B OW1 D AE0 K
+bodger	B AA1 JH ER0
+bodoni	B OW0 D OW1 N IY0
+bodycam	B AA1 D IH0 K AH0 M
+boey	B OW1 IY0
+bookmarked	B UH1 K M AA2 R K T
+bootless	B UW1 T L EH2 S
+borobudur	B ER0 OW0 B AH1 S ER0 D
+boruto	B AO0 R UW1 T OW0
+bosquet	B AA1 S K W EH2 T
+boundlessly	B AW1 N D L AH0 S L IY0
+bouverie	B UW1 V R IY0
+brahma	B R AA1 M AH0
+brasi	B R AA1 S IY0
+brayden	B R EY1 D AH0 N
+brettell	B R EH1 T AH0 L
+brewdog	B R UW1 D AO2 G
+bridgeway	B R IH1 JH W EY2
+bridgford	B R IH1 G F ER0 D
+brissett	B R IH1 S IH0 T
+britpop	B R IH1 T P AA2 P
+broflovski	B R AH0 F L AO1 F S K IY0
+brong	B R AO1 NG
+brooksby	B R UH1 K S B IY0
+brookvale	B R UH1 K V AH0 L
+broomhill	B R UW1 M HH AO2 L
+brot	B R AA1 T
+bsi	B IY1
+bucktown	B AH1 K T AW2 N
+buckys	B AH1 K IY0 Z
+budo	B UW1 D OW0
+bulbul	B AH1 L B AH0 L
+buloh	B Y UW1 L OW0
+bumming	B AH1 M IH0 NG
+burnage	B ER1 N IH0 JH
+burster	B ER1 S T ER0
+burtons	B ER1 T AH0 N Z
+bushing	B UH1 SH IH0 NG
+bushrod	B UH1 SH R AH0 D
+bwahahaha	B W AA2 HH AH0 W AA1 B AH0
+bwf	B W AH1 F
+cadburys	K AE1 D B EH2 R IY0 Z
+cag	K AE1 G
+cak	K AE1 K
+calamus	K AE1 L AH0 M AH0 S
+cambrai	K AE1 M B R EY2
+camuto	K AA0 M UW1 T OW0
+canley	K AE1 N L IY0
+cannellini	K AA0 N EH0 L IY1 N IY0
+canticles	K AE1 N T IH0 K AH0 L Z
+cany	K EY1 N IY0
+capn	K AE1 P N
+capriccio	K AH0 P R IY1 CH IY0 OW0
+castlemaine	K AE1 S T AH0 L M EY2 N
+catalyzing	K AE1 T AH0 L AY2 Z IH0 NG
+cauli	K AA1 L IY0
+cautery	K AO1 T ER0 IY0
+caval	K EY1 V AH0 L
+cazador	K AE1 Z AH0 D AO2 R
+cdcr	S K EH1 R D IY0
+cdfi	S D IH1 F IY0
+cdn	S IY1 D IY1 EH1 N
+celebi	CH EH0 L IY1 B IY0
+celeriac	S AH0 L EH1 R IY0 K
+cellulase	S EH1 L Y AH0 L AH0 S
+centerfolds	S EH1 N T ER0 F OW2 L D Z
+centinela	CH EH0 N T IY0 N AA1 L AH0
+centrum	S EH1 N T R AH0 M
+ceq	S IY1 K
+cft	K F EH1 T S
+chacos	CH EY1 K OW0 S
+chador	CH EY1 D AO0 R
+chala	CH AA1 L AH0
+champing	CH AE1 M P IH0 NG
+chancellery	CH AE1 N S AH0 L EH2 R IY0
+chaplaincy	CH AE1 P L AH0 N S IY0
+characterisation	K EH2 R AH0 K T ER0 IH0 Z EY1 SH AH0 N
+chasseur	CH AE0 S UW1 R
+chaton	CH AE1 T AH0 N
+chatur	CH AE1 T UH0 R
+chedi	CH EH1 D IY0
+cherubim	CH EH1 R AH0 B IH2 M
+cheveux	CH IH0 V OW1
+chibs	CH IH1 B Z
+chimichanga	CH IH0 M IY0 K AA1 N G AH0
+chioma	K IY0 OW1 M AH0
+chiricahua	K IH0 R IH0 K AA1 SH AH0
+chisago	CH IH0 S AA1 G OW0
+chiyoko	K IY0 OW1 K OW0
+chloroformed	K L AO1 R AH0 F AO2 R M D
+cholecalciferol	K AH0 L AH0 K AH0 L EH1 S ER0 OW2
+chome	CH OW1 M
+chordal	K AA1 R D AH0 L
+chrism	K R IH1 Z AH0 M
+chumps	CH AH1 M P S
+chuo	CH UW1
+citizenships	S IH1 T IH0 Z AH0 N SH IH2 P S
+citronelle	S IH1 T R AH0 N AH0 L
+clayface	K L EY1 F EY2 S
+clearview	K L IH1 V R IY0 UW0
+cleator	K L IY1 T ER0
+clerked	K L ER1 K T
+clipsal	K L IH1 P S AH0 L
+clon	K L AA1 N
+clopidogrel	K L OW1 P AH0 D AO2 L ER0
+cloudflare	K L AW1 D F L AE2 F ER0
+clouseau	K L AW1 S IY0 OW0
+cloverfield	K L AA1 V ER0 F IY0 D
+cmaj	P EY1 ZH M EY2
+cnty	S EY1 N T IY0
+coaxially	K OW0 K AE1 SH M IY0 L IY0
+cockerel	K AA1 K ER0 AH0 L
+cocobolo	K OW2 K AH0 B OW1 L OW0
+codfish	K AA1 D F IH2 SH
+cognitions	K AA2 G N IH1 SH AH0 N Z
+coldingham	K OW1 L D IH0 NG HH AE2 M
+coleby	K OW1 L B IY0
+collegues	K AA1 L IH0 G W EY0 Z
+collinwood	K AA1 L IH0 N W UH2 D
+colostomy	K AH0 L AA1 S T AH0 M IY0
+colours	K AH1 L ER0 Z
+combover	K AA1 M B OW2 V ER0
+comercial	K AH0 M ER1 SH AH0 L
+commensal	K AH0 M EH1 N S AH0 L
+communi	K OW0 M UW1 N IY0
+compan	K AH1 M P AH0 N
+confederations	K AA2 N F AH0 D R EY1 SH AH0 N Z
+congresso	K AA0 NG G R EH1 S OW0
+connel	K AA1 N AH0 L
+contemporaneo	K AA2 N T AH0 M P ER0 EY1 N OW0
+contrarily	K AA1 N T R AH0 R IH2 L IY0
+conure	K AA1 N W ER0
+convergys	K AA1 NG V ER0 JH IY0 Z
+convolvulus	K AH0 N V AA1 L V UW0 AH0 S
+coober	K UW1 B ER0
+cookhouse	K UH1 K HH AW2 S
+coppiced	K AA1 P AH0 S T
+copulas	K AA1 P Y AH0 L AH0 S
+corben	K AO1 R B AH0 N
+corbetts	K AO1 R B IH0 T S
+corduroys	K AO1 R D ER0 OY2 Z
+cornflake	K AO1 R N F L EY2 K
+coronae	K AO1 R AH0 N EY2
+coronaviruses	K AO2 R AH0 N AA1 V AH0 S ER0 Z
+corporatization	K AO2 R P ER0 AH0 T AH0 Z EY1 SH AH0 N
+corporeality	K AO2 R P ER0 AH0 L EY1 T IY0
+couchsurfing	K AW1 CH ER0 F IH0 NG
+councillor	K AW1 N S AH0 L ER0
+cpec	P EH1 K
+creston	K R EH1 S T AH0 N
+cribbed	K R IH1 B D
+cribbins	K R IH1 B IH0 N Z
+crinoids	K R AY1 N OY0 D Z
+criticise	K R IH1 T AH0 S AY2 Z
+crito	K R IY1 T OW0
+crofters	K R AO1 F T ER0 Z
+crones	K R OW1 N Z
+crowbars	K R AW1 B ER0 Z
+crowders	K R AW1 D ER0 Z
+cruciferous	K R UW2 S IH0 F ER1 AH0 S
+cryptolocker	K R IH1 P K AH0 L EY2 K ER0
+crystallographic	K R IH0 S T AE2 L F ER0 EY1 JH IH0 K
+cse	K IY1 S
+csir	S IY1 EH1 R
+cuc	K AH1 K
+cutaways	K AH1 T AH0 W EY2 Z
+cwl	K W AH1 L
+daddys	D AE1 D IY0 Z
+dals	D AO1 L Z
+damu	D EY1 M AH0
+dandies	D AE1 N D IY0 Z
+dandified	D AE1 N D AH0 F AY2 D
+dantes	D AE1 N T IY0 Z
+darl	D AA1 R L
+datamining	D EY1 T AH0 M AY2 N IH0 NG
+datang	D EY1 T AH0 NG
+daugher	D AO1 ER0
+dayes	D EY1 Z
+dayz	D EY1 Z
+dds	D IY1 D IY1 Z
+deadened	D EH1 D AH0 N D
+deadlifts	D EH1 D L AH0 F S T
+dece	D IY1 S
+deciles	D IH0 S AY1 L Z
+defeasible	D IH0 F IY1 Z AH0 B AH0 L
+defensemen	D EH1 F IH0 N S M AH0 N
+dehydrator	D EH1 HH IH0 D AO2 R T ER0
+dejan	D IH0 JH AA1 N
+delimited	D IH0 L IH1 M AH0 T IH0 D
+delver	D EH1 L V ER0
+demarcates	D EH1 M ER0 K EY2 T S
+dennys	D EH1 N IH0 S
+deputise	D IH0 P Y UW1 T IH0 S
+derian	D IH1 R IY0 AH0 N
+derris	D EH1 R IH0 S
+desailly	D IH0 S EY1 L IY0
+descarga	D IH0 S K AA1 R G AH0
+desirably	D IH0 Z IH1 R AH0 B L IY0
+despatching	D IH0 S P AE1 CH IH0 NG
+dewatering	D UW1 AH0 T R AY2 IH0 NG
+dextral	D EH1 K S T R AH0 L
+dictyostelium	D IH2 K T IY0 T UW1 S IY0 AH0 L AH0 M
+didymus	D IH1 D IY0 AH0 M Z
+dihydrofolate	D AY2 HH IH0 D OW0 V AA1 R T AH0 L AH0 T
+dik	D IH1 K
+dilli	D IH1 L IY0
+dinesen	D AY1 N S AH0 N
+diogo	D IY0 AA1 G OW0
+directx	D ER0 EH1 K T S
+dirtbag	D ER1 T B AE2 G
+disaggregate	D IH0 S AH0 G R AE1 JH AH0 T
+disfavored	D IH0 S F AE1 V ER0 D
+disrobe	D IH0 S R OW1 B
+dissatisfying	D IH0 S AE1 T AH0 S F AY2 IH0 NG
+distrib	D IH0 S T R IH1 B
+dlcs	D EH1 L K S
+doca	D OW1 K AH0
+dockerty	D AA1 K ER0 T IY0
+doddle	D AA1 D AH0 L
+domestiques	D AH0 M EH1 S T IH0 K Y UW2 Z
+donatella	D OW0 N AA0 T EH1 L AH0
+dondo	D AA1 N D OW0
+dood	D UW1 D
+doods	D UW1 D Z
+doogee	D UW1 G IY0
+doordash	D AO1 R D AA2 SH
+dornish	D AO1 R N IH0 SH
+doterra	D OW0 T EH1 R AH0
+doves	D AH1 V Z
+downland	D AW1 N L AH0 N D
+doxxed	D AA1 K S T
+dreamforce	D R IH0 M F AO1 R S
+dreamwork	D R IY1 M W ER2 K
+dropship	D R AA1 P SH IH2 P
+dryopteris	D R AY0 P AA1 T R AH0 S
+dtd	D IY1 D IY1
+dtes	D EH1 S
+dualshock	D W AA1 L SH AE0 K
+dunia	D Y UW1 N Y AH0
+dure	D UH1 R
+dusen	D UW1 S AH0 N
+dvg	D EH1 V
+dwarka	D W AO1 R K AH0
+dysmorphia	D IH0 S M AO1 R F IY0 AH0
+dysprosium	D IH0 S P R OW1 Z IY0 AH0 M
+easie	IY1 S IY0
+easterhouse	IY1 S T ER0 HH AW2 S
+easybeats	IY1 S IY0 B IY2 T S
+ebx	EH1 K B
+edem	EH1 D AH0 M
+edibility	EH2 D AH0 B IH1 L AH0 T IY0
+eew	IY1 W
+effervescence	EH1 F ER0 V IH2 S AH0 N S
+eglon	EH1 G L AH0 N
+egt	EH1 G T
+ehb	EH1 B
+ehhhh	EH1 HH
+eldercare	EH1 L D ER0 K EY2 R
+electropop	IH0 L EH1 K T R AH0 P AA2 P
+elex	EH1 L AH0 K S
+elfi	EH1 L F IY0
+elgato	EH0 L G AA1 T OW0
+elide	EH1 L AY0 D
+elim	EH1 L IH0 M
+eliminators	IH0 L IH1 M AH0 N EY2 T ER0 Z
+elneny	EH1 L N AH0 N IY0
+embryologists	EH0 M B R IY0 AA1 L AH0 JH IH0 S T S
+emeli	EH0 M EH1 L IY0
+emoting	IH0 M OW1 T IH0 NG
+endocytic	EH2 N D OW0 S IH1 T IH0 K
+endogenously	EH2 N D AH0 JH EH1 N AH0 S L IY0
+englishness	IH1 NG G L IH0 N S IH0 Z
+enmore	EH1 N M AO0 R
+enrichments	IH0 N R IH1 K M AH0 N T S
+enteropathy	EH2 N T ER0 AA1 P AH0 TH IY0
+enterovirus	EH2 N T ER0 V IH1 R AH0 S
+enus	IY1 N AH0 S
+eoa	IY1 AH0
+epidurals	EH2 P AH0 D ER1 AH0 L AH0 S
+epis	EH1 P IH0 S
+episcopate	IH0 P IH1 S K AH0 P EY2 T
+equipoise	IH0 K W IH1 P OY0 Z
+equisetum	IH0 K W IH1 S IH0 T UW2 M
+equiv	EH1 K W IH0 V
+ercot	ER1 K AA2 T
+erectus	IH0 R EH1 K T AH0 S
+erfahrungen	ER1 F AH0 G R AH2 N IH0 N
+eromanga	IH0 R OW0 M AA1 NG G AH0
+esbjerg	EH1 S B ER0 G
+escarole	EH0 S K AA0 R OW1 L IY0
+espied	EH1 S P IY0 D
+espncricinfo	EH0 S P R AH0 N S F IY1 K OW0 N
+esq	EH1 S K
+esrf	EH1 S ER0
+esri	EH1 S R IY0
+estado	EH0 S T AA1 D OW0
+estas	EH1 S T AH0 Z
+etiam	IY1 T IY0 AH0 M
+euc	Y UW1 K
+eugenides	Y UW1 JH AH0 N AY2 D Z
+eurotrip	Y UW1 R AH0 T R IH2 P
+eurus	Y UW1 R AH0 S
+euthanizing	Y UW1 TH AH0 N AY2 Z IH0 NG
+everytown	EH1 V ER0 T AW2 N
+ewha	Y UW1 HH AH0
+ewhc	Y UW1 CH
+exabytes	EH1 K S AH0 B AY2 T S
+exelon	EH1 K S IH0 L AA0 N
+exonerations	EH2 K S OW0 N ER0 EY1 SH AH0 N Z
+exosuit	EH1 K S OW0 S UW1 T
+experiance	IH0 K S P IH1 R IY0 AH0 N S
+exudation	EH2 K S AH0 W EY1 SH AH0 N
+facking	F AE1 K IH0 NG
+fadhli	F AE1 D L IY0
+fadi	F AA1 D IY0
+fage	F EY1 JH
+fairford	F EH1 R F ER0 D
+fairhead	F EH1 R HH EH2 D
+fairwater	F EH1 R W AO2 T ER0
+fakeness	F EY1 K IY0 N AH0 S
+fakhri	F AE1 K R IY0
+falchuk	F AE1 L CH AH0 K
+familiarisation	F AE2 M AH0 L IY0 Z EH1 R IY0 AH0 N AH0 L
+fantastical	F AE2 N T AE1 S T IH0 K AH0 L
+fapping	F AE1 P IH0 NG
+fascias	F AA1 SH IY0 AH0 S
+fasciola	F AA0 S CH OW1 AH0 L AH0
+fassbinder	F AE1 S B IH2 N D ER0
+fatale	F AA0 T AA1 L IY0
+fati	F AA1 T IY0
+fattah	F AE1 T AH0
+favourites	F EY1 V ER0 IH0 T S
+fayyaz	F EY1 Y AA2 Z
+fbg	F EY1 B IY1 JH IY1 EH1 F
+fcu	F Y UW1 K
+fdny	D F EH1 N IY0
+federales	F EH1 D ER0 AH0 L Z
+feijoada	F AY2 JH OY1 D AH0
+felixstowe	F EH1 L IH0 S T OW2 T
+felsen	F EH1 L S AH0 N
+feminisms	F EH1 M AH0 N IH2 Z AH0 M Z
+ferrarese	F ER0 AA1 R EH0 Z IY0
+ffg	F EH1 G
+ffrench	F EH1 R N CH
+fille	F IH1 L
+filmfare	F IH1 L F M EY2 ER0
+fimbriata	F IH0 M B R IY0 EY1 SH AH0
+fineness	F AY1 N N AH0 S
+fingerlings	F IH1 NG G ER0 L IH0 NG Z
+finibus	F IH1 N IH0 B AH0 S
+fistulae	F IH1 S T AH0 L AH0
+fitzjohn	F IH1 T S JH AH0 N
+flavonoids	F L AE1 V OY0 N D Z
+flavour	F L AE1 V ER0
+flocculation	F L AA2 K Y AH0 L EY1 SH AH0 N
+flonase	F L AA1 N AH0 S
+florescence	F L AO0 R EH1 S N AH0 S
+fluoroquinolone	F L UH2 R AH0 K N UW1 L AH0 N
+fmo	M OW1
+fmvss	F EH1 V M Z
+fnr	F ER1 N IY0
+fondation	F AH0 N D EY1 SH AH0 N
+foramina	F AO0 R M EY1 N AH0
+forlornly	F AO0 R L AO1 N R IY0
+fractionated	F R AE1 K SH AH0 N EY2 T IH0 D
+freddi	F R EH1 D IY0
+freedomworks	F R IY1 D W AO2 M ER0 K S
+freesat	F R IY1 S T AE2 T
+friedrichshain	F R IY2 D R IH1 SH K IY0 N
+froggie	F R AA1 G IY0
+frontlines	F R AO1 N T L AY2 N Z
+fuckboys	F AH1 K B OY2 Z
+furla	F ER1 L AH0
+fusilier	F Y UW1 S AH0 L AY0 ER0
+futenma	F Y UW0 T EH1 N M AH0
+fuzziness	F AH1 Z AH0 N AH0 S
+gabapentin	G AE2 B AH0 P EH1 N T IH0 N
+gabbar	G AE1 B ER0
+gaiters	G EY1 T ER0 Z
+galantamine	G AE2 L AH0 N T AH0 M IY1 N IY0
+galchenyuk	G AE1 L IH0 N CH UW2 AH0 N
+galtung	G AE1 L T AH2 NG
+gamasutra	G AA0 M AA0 S W EH1 T R AH0
+gambians	G AE1 M B IY0 AH0 N Z
+gamelan	G EY1 M AH0 L AH0 N
+gamemode	G EY1 M M OW2 D
+ganta	G AE1 N T AH0
+garance	G AE1 R AH0 N S
+gardi	G AA1 R D IY0
+gatenby	G AE1 T N AH0 B IY0
+gazal	G EY1 Z AH0 L
+gbg	B IH1 G
+gdm	D IH1 G M
+geekery	G IY1 K ER0 IY0
+genoveva	JH EH0 N AA1 V AH0 V AH0
+geochronology	JH IY2 AH0 K R EY1 N OW0 L EH2 B IY0
+geraldton	JH EH1 R AH0 L T AA2 N
+gerland	G ER1 L AH0 N D
+getin	G EH1 T IH0 N
+ghatak	G AA1 T AH0 K
+gidi	JH IY1 D IY0
+gii	JH IY1
+gijs	JH IH1 JH IH0 Z
+gilas	G IH1 L AH0 S
+gillmor	G IH1 L M ER0
+gillow	G IH1 L OW0
+gilmours	G IH1 L M ER0 Z
+giner	JH IH1 N ER0
+gleneagles	G L IY1 N AH0 G AH0 L Z
+glomeruli	G L AA1 M ER0 AH0 L IY0
+glorietta	G L AO2 R IY1 T AH0
+glycosides	G L AY1 K AH0 S AY2 D Z
+goalball	G OW1 L B AO2 L
+gobbledegook	G AA1 B AH0 L D OW2 K
+goddamnit	G AA1 D AH0 N D IH2 T
+gokul	G OW1 K AH0 L
+goldings	G OW1 L D IH0 NG Z
+gollop	G AA1 L AH0 P
+goofiness	G UW1 F AH0 N AH0 S
+gordonsville	G AO1 R D AH0 N S V AH0 L
+gothel	G AA1 TH AH0 L
+gottfredson	G AA1 T F R EH2 D S AH0 N
+gramma	G R AE1 M AH0
+grammatica	G R AH0 M AE1 T IH0 K AH0
+grantees	G R AE1 N T IY2 Z
+granth	G R AE1 N TH
+greencard	G R IY1 N K AA2 R D
+greenie	G R IY1 N IY0
+greenmount	G R IY1 N M AH0 N T
+greensand	G R IY1 N S AH0 N D
+greige	G R IY1 JH
+grenn	G R EH1 N
+greystoke	G R EY1 S T OW2 K
+grillz	G R IH1 L Z
+grindr	G R AY1 N D ER0
+grinnin	G R IH1 N IH0 N
+griot	G R AY1 AH0 T
+grippers	G R IH1 P ER0 Z
+grommets	G R AA1 M AH0 T S
+grossen	G R OW1 S AH0 N
+grotesques	G R OW0 T EH1 S K IY0 Z
+grw	G R AH1
+gryllus	G R AH1 L AH0 S
+gse	G IY1 S
+guayaquil	G W AY2 K W AY1 L
+gub	G AH1 B
+gueye	G EY1
+gurdon	G ER1 D AH0 N
+gurneys	G ER1 N IY0 Z
+guzan	G Y UW1 Z AH0 N
+gvg	G AH1 V
+gwenpool	G W EH1 N P UW2 L
+gwo	G W OW1
+gwon	G W AA1 N
+hadiths	HH AE1 D IH0 TH S
+hadlow	HH AE1 D L OW0
+hadronic	HH AH0 D R AA1 N IH0 K
+haka	HH AA1 K AH0
+hamidi	HH AH0 M IY1 D IY0
+hammonds	HH AE1 M AH0 N D Z
+hamra	HH AE1 M R AH0
+hanazawa	HH AA0 N AA0 AA1 Z W AH0
+hanyang	HH EH1 N Y AE0 NG
+harapan	HH AE1 R AH0 P AH0 N
+hardcourt	HH AA1 R D K AO2 R T
+hardeep	HH AA1 R D P IY2
+harfleur	HH AA1 R F L ER0
+haridwar	HH EH1 R AH0 D W AA2 R
+harkening	HH AA1 R K AH0 N IH0 NG
+harpooned	HH AA1 R P AW2 N D
+hashbrown	HH AE1 SH B R AW2 N
+hatti	HH AE1 T IY0
+hauraki	HH AW0 R AA1 K IY0
+headstock	HH EH1 D S T AA2 K
+hearses	HH ER1 S AH0 Z
+heche	HH EH1 K
+hejaz	HH IY1 JH AH0 Z
+helwan	HH EH1 L W AA0 N
+henckels	HH EH1 N K AH0 L Z
+hephzibah	HH EH1 P SH AH0 B AH0
+hermitages	HH ER1 M AH0 T IH0 JH IH0 Z
+hetchy	HH EH1 CH IY0
+hexagons	HH EH1 K S AH0 G AA2 N Z
+hexameters	HH EH2 K S AH0 M EH1 T ER0 Z
+hibernian	HH IH0 B ER1 N IY0 AH0 N
+hierarchal	HH IH1 R AH0 K R AH0 L
+highgarden	HH IH1 G ER0 D AA2 N
+highview	HH IH1 V Y UW2
+hillingdon	HH IH1 L IH0 NG D AH0 N
+himiko	HH IH1 M IH0 K OW0
+hipaa	HH IY1 P AH0
+hirelings	HH AY1 R L IH0 NG Z
+hitec	HH AY1 T EH2 K
+hitmakers	HH IH1 T M EY2 K ER0 Z
+hizbul	HH IH1 Z B AH0 L
+hmf	EH1 M F EY1
+hmis	M AY1 Z
+hnl	HH AH1 N
+hoaxer	HH OW1 K S ER0
+holo	HH OW1 L OW0
+honours	HH AH1 N ER0 Z
+hopital	HH AA1 P IH0 T AH0 L
+hotfoot	HH AA1 F T UH2 T
+hrant	HH R AE1 N T
+hrk	HH ER1 K
+hrt	HH ER1 T
+htpc	T AH1 P CH
+hunnam	HH AH1 N AH0 M
+huntingtin	HH AH1 N T IH0 NG T IH0 N
+hygge	HH IH1 G
+iasb	AY1 AH0 S B
+ibi	IY1 B IY0
+icould	IY0 K UW1 L D
+ictr	IH1 K T ER0
+idiocies	IH1 D IY0 OW2 S IY0 Z
+idms	IH1 D AH0 M Z
+iff	IH1 F
+ihc	IY1 CH
+iir	IY1 R
+illion	IH1 L Y AH0 N
+ilsan	IH1 L S AH0 N
+imh	IH1 M
+immersions	IH0 M ER1 ZH AH0 N Z
+impedimenta	IH0 M P EH2 D AH0 M EY1 N T AH0
+imposts	IH0 M P OW1 S T S
+impr	IH0 M P R
+inah	AY1 N AH0
+inanely	IH0 N AE1 N AH0 L IY0
+inara	IH0 N AA1 R AH0
+incenses	IH1 N S EH2 N S IH0 Z
+incising	IH0 N S AY1 S IH0 NG
+incomers	IH1 N K AH0 M ER0 Z
+inconnu	IH0 N K AA1 N UW0
+inconveniencing	IH0 N K AA1 N V AH0 N S IH0 NG
+indents	IH1 N D AH0 N T S
+infarctions	IH0 N F R AE1 K SH AH0 N Z
+infeed	IH1 N F IY2 D
+ingoing	IH1 NG G IH0 NG
+iniquities	IH0 N IH1 K W IH0 T IY0 Z
+injuried	IH1 N JH ER0 IY0 D
+inkwells	IH0 NG K W EH1 L Z
+insignificantly	IH0 N S IH1 G N IH0 K AH0 N T IH0 NG
+inteligent	IH0 N T EH1 L IH0 JH AH0 N T
+interchanged	IH2 N T ER0 CH EY1 N D IH0 D
+interiors	IH0 N T IH1 R IY0 ER0 Z
+interphalangeal	IH2 N T ER0 F AE1 L Y AH0 N AH0 L
+intraepithelial	IH2 N T R AH0 P AH0 TH IH1 L AH0 F AH0
+intuos	IH1 N T UW2 S
+invariants	IH0 N V EH1 R IY0 AH0 N T S
+inversus	IH0 N V ER1 S AH0 S
+invictus	IH0 N V IH1 T K AH0 S
+invis	IH1 N V IH0 S
+involute	IH1 N V OW0 L UW2 T
+irctc	ER1 K T S
+irondale	AY1 R AH0 N D AH0 L
+ironheart	AY1 R AH0 N HH AA2 R T
+irrationalities	IH0 R AE2 SH AH0 N AE1 L AH0 T IY0 Z
+irt	ER1 T
+iryna	IH0 R IY1 N AH0
+ishigaki	IH0 SH IY0 G AA1 K IY0
+itfc	IH1 T F IH0 K
+itg	IH1 T G
+itin	AY1 T AH0 N
+itta	IH1 T AH0
+itwas	IH1 T W AA2 Z
+iupui	Y UW1 P Y UW0
+iwase	AY1 W EY2 S
+jabr	JH AE1 B ER0
+jairam	JH EH1 R AH0 M
+jakks	JH AE1 K S
+janan	JH AE1 N AH0 N
+jarron	JH AE1 R AH0 N
+jassi	JH AE1 S IY0
+jastrow	JH AE1 S T R OW0
+jaylen	JH EY1 L AH0 N
+jcu	JH UW1 K IY0
+jedidiah	JH AH0 D IY1 D IY0 AH0
+jenyns	JH EH1 N IH0 N Z
+jetblue	JH EH1 T B AH0 L
+jewellery	JH UW1 AH0 L EH2 R IY0
+jgl	G AH1 L
+jillette	JH IH0 L EH1 T
+jizya	JH AH0 Z AY1 AH0
+jobling	JH AA1 B AH0 L IH0 NG
+johannah	JH AH0 HH AE1 N AH0
+jolina	JH OW0 L IY1 N AH0
+jom	JH AA1 M
+jovanovski	Y AH0 V AH0 N AO1 F S K IY0
+jpg	JH P EY1 G
+jso	S OW1 S IY0
+jsoc	S OW1 CH
+jsu	JH UW1 S
+juddmonte	JH AH1 D M AH0 N T
+juh	JH UW1
+juifs	JH UW1 F S
+jumba	JH AH1 M B AH0
+juvie	JH UW1 V IY0
+kaido	K EY1 D OW0
+kaidu	K EY1 D UW2
+kaiten	K EY1 T AH0 N
+kaju	K AA1 Y UW0
+kamina	K AH0 M IY1 N AH0
+kamo	K AA1 M OW0
+karlov	K AA1 R L AA0 V
+kaw	K AO1
+kaz	K AE1 Z
+kazuyoshi	K AA0 Z UW0 HH IY1 OW0
+kbs	K IY1 B IY1 S IY1
+kearsley	K ER1 S L IY0
+keesha	K IY1 SH AH0
+khala	K AA1 L AH0
+kharkiv	K AA1 R K IH0 V
+killorn	K IH1 L ER0 N
+killua	K IH1 L Y UW0 AH0
+kilner	K IH1 L N ER0
+kinneret	K IH1 N R IY2 T
+kitti	K IH1 T IY0
+kiya	K AY1 AH0
+klp	K L AA1 P
+kmox	K AA1 M P S K EY1
+knuckleball	N AH1 K AH0 L B EY2 L
+kokoro	K OW0 K AO1 R OW0
+kollection	K AH0 L EH1 K SH AH0 N
+kore	K AO1 R
+krasnaya	K R AE0 S N EY1 AH0
+kreme	K R IY1 M
+krung	K R AH1 NG
+kublai	K AH1 B L EY2
+kud	K AH1 D
+kukushkin	K UW2 K UW1 K SH AH0 N
+kuldip	K AH1 L D IH0 P
+kulikov	K AH1 L IH0 K AO0 V
+kumi	K UW1 M IY0
+kwaito	K W EY1 T OW0
+kyoani	K Y OW0 AA1 N IY0
+kyon	K AY1 AA2 N
+labium	L EY1 B IY0 AH0 M
+lactam	L AE1 K T AH0 M
+laia	L EY1 AH0
+lamella	L AH0 M EH1 L AH0
+landlines	L AE1 N D L AY2 N Z
+langar	L AE1 NG G ER0
+langit	L AE1 NG G IH0 T
+lans	L AE1 N Z
+lapwing	L AE1 P F IH0 NG
+larnaca	L AA0 R N AA1 K AH0
+latencies	L EY1 T N AH0 S IY0 Z
+latifi	L AH0 T IY1 F IY0
+latus	L AE1 T AH0 S
+lavista	L AH0 V IH1 S T AH0
+lavon	L AE1 V AH0 N
+lavra	L AA1 V R AH0
+laypersons	L EY1 P ER0 S AH0 N Z
+lazlo	L EY1 Z L OW0
+lbr	B ER1 L
+lcbo	B L OW1 B
+lebrons	L EH1 B R AH0 N Z
+leftback	L EH1 F T B AE2 K
+legibus	L EH1 JH AH0 B AH0 S
+leguminous	L EH1 G AH0 M AH0 N AH0 S
+lems	L EH1 M Z
+lengthiest	L EH1 NG G IH0 TH AH0 S T
+lentulus	L EH1 N T AH0 W AH0 L Z
+leonine	L IY1 AH0 N AY2 N
+levent	L EH1 V AH0 N T
+leverhulme	L EH1 V ER0 HH Y UW2 M
+libellous	L AY0 B EH1 L AH0 S
+licentiate	L AY1 S AH0 N EY2 T
+licious	L AY1 SH AH0 S
+lics	L IH1 K S
+lindor	L IH1 N D ER0
+livingsocial	L IH1 V IH0 NG G S AH0 S AH0 L
+lko	K OW1 L
+llodra	L AA1 D R AH0
+llyn	L IH1 N
+lma	L IY1 M
+loanword	L AO1 N W ER0 D
+loking	L OW1 K IH0 NG
+lomography	L OW0 M AA1 G R AH0 F IY0
+longchamp	L AO1 NG K AE2 M P AE0 K
+loratadine	L AO2 R AH0 T AA1 D IH0 N
+lording	L AO1 R D IH0 NG
+loto	L OW1 T OW0
+lotr	L AA1 T ER0
+louisbourg	L UW1 AH0 S B AW2 R G
+lovi	L OW1 V IY0
+lpd	EH1 L P IY1 D IY1
+lrish	L R IH1 SH
+lss	L IY1 EH1 S
+ltl	L EH1 T AH0 L
+lubomir	L UW1 B AH0 M ER0
+lubumbashi	L UW0 B UW0 S IY1 N IY0 AH0
+lucario	L UW0 K AA1 R IY0 OW0
+luch	L AH1 CH
+lucic	L UW1 CH IH0 K
+lucilius	L UW0 S IH1 L IY0 AH0 S
+lucious	L UW1 SH AH0 S
+lugh	L AH1 F
+lunchtimes	L AH1 N T K AY2 M Z
+lutra	L UW1 T R AH0
+lydians	L IH1 D IY0 AH0 N Z
+maalik	M AA1 L IH0 K
+magen	M EY1 JH AH0 N
+magnemite	M AE1 G N AH0 M AY2 T
+mahu	M AE1 HH Y UW0
+maister	M EY1 S T ER0
+makerere	M AE1 K ER0 IH0 R
+malby	M AE1 L B IY0
+mandalas	M AE1 N D AH0 L AH0 S
+mandalore	M AE1 N D AH0 L AO2 R
+manque	M AE1 N K W EY2
+mansplaining	M AE0 N S P L EY1 N IH0 NG
+manubrium	M AH0 N UW1 B R IY0 AH0 M
+manute	M AH0 N UW1 T
+marka	M AA1 R K AH0
+marketo	M AA2 R K EH1 T OW0
+martok	M AA1 R T UH2 K
+martti	M AA1 R T IY0
+marwah	M AA1 R W AH0
+marxian	M AA1 R K S IY0 AH0 N
+maslany	M AH0 S L AA1 N IY0
+masterton	M AE1 S T ER0 T AH0 N
+matriarchs	M EY1 T R IY0 AA2 R K S
+matu	M AE1 T UW0
+maupassant	M AW1 P AH0 S T AE2 N T
+mayar	M AY1 AH0 ER0
+mayn	M EY1 N
+mckeith	M AH0 K IH1 TH
+mcp	M AE1 P K
+mdo	M AA1 D OW0
+mechanik	M AH0 K AA1 N IH0 K
+medicin	M EH1 D AH0 S AH0 N
+meeta	M IY1 T AH0
+megi	M EH1 JH IY0
+mek	M EH1 K
+melanies	M EH1 L AH0 N IY0 Z
+melees	M IY1 L IY0 Z
+meltingly	M EH1 L T IH0 NG L IY0
+menangle	M EH1 N AH0 NG G AH0 L
+menas	M EY1 N AH0 S
+mendy	M EH1 N D IY0
+menomonee	M EH1 N AH0 M OW2 N
+menthols	M EH1 N TH AH0 L Z
+mercredi	M ER0 K EH1 D IY0
+meridional	M ER0 IH1 D IY0 AH0 N AH0 L
+mermen	M ER1 M AH0 N
+merrillville	M EH1 R AH0 L V IH2 L
+meryn	M EH1 R IH0 N
+meshal	M EH1 SH AH0 L
+messager	M EH1 S AH0 JH ER0
+messam	M EH1 S AH0 M
+messi	M EH1 S IY0
+metabolizes	M AH0 T AE1 B AH0 L AY2 Z IH0 Z
+metabotropic	M EH2 T AH0 B AO2 T R AA1 F IH0 K
+metalliferous	M EH2 T AH0 L IH1 F ER0 AH0 S
+metaphysicians	M EH2 T AH0 F IH1 Z IH0 K AH0 N Z
+metastasio	M EH2 T AH0 S T EY1 S IY0 OW0
+metatarsus	M EH2 T AH0 T AA1 R SH AH0 S
+mezzotints	M EH1 Z AH0 T AH0 N T S
+microenvironment	M AY2 K R OW0 V IH2 N R AH0 M EH1 N T AH0 N
+microlensing	M AY1 K R AH0 L AE2 N S IH0 NG
+micropenis	M AY2 K R AH0 P EH1 N AH0 S
+middleweights	M IH1 D AH0 L W IH0 T S
+mija	M IY1 JH AH0
+miniver	M IH1 N IH0 V ER0
+minooka	M IH0 N UW1 K AH0
+minsmere	M IH1 N S M EH2 R
+misfolded	M IH0 S F OW1 L D IH0 D
+mittelstand	M IH1 T AH0 L S T AH0 N D
+mmd	M EH1 D
+mmt	M AE1 T
+moabite	M OW1 B AH0 T IY0
+modernise	M AA1 D ER0 N IY0 Z
+modise	M OW1 D AY0 Z
+molars	M OW1 L ER0 Z
+molo	M OW1 L OW0
+molto	M OW1 L T OW0
+monosodium	M AA2 N AH0 S UW1 D IY0 AH0 M
+moonta	M UW1 N T AH0
+moq	M AA1 K
+morosini	M AO2 R OW0 S IY1 N IY0
+motherboards	M AH1 TH ER0 B AO2 R D Z
+mothered	M AH1 DH ER0 AH0 D
+moting	M OW1 T IH0 NG
+motti	M AA1 T IY0
+mousterian	M UW2 S T EH1 R IY0 AH0 N
+mrnas	M R EY1 N Z
+muchacha	M Y UW0 K AA1 CH AH0
+mucin	M Y UW1 S AH0 N
+mudgee	M AH1 JH IY0
+mukhi	M UW1 K IY0
+multilayers	M AH2 L T IY0 L EY1 ER0 Z
+multiphasic	M AH2 L T IY0 P AE1 F IH0 S AH0 Z
+mustafar	M AH0 S T AE1 F ER0
+muttahida	M Y UW0 T AE1 SH AH0 D
+myeong	M AY1 OW0
+myocytes	M AY1 AH0 S AY2 T S
+nabe	N EY1 B
+naden	N EY1 D AH0 N
+nai	N AA1 IY0
+naknek	N AE1 K N IH0 K
+nakuru	N AA0 K UH1 R UW0
+nambiar	N AE1 M B IY0 ER0
+nametags	N AE1 M IH0 T IH0 JH
+nanocrystalline	N AE2 N OW0 K R AE1 N AH0 S T EH2 L
+nanofiber	N AE1 N AH0 F AY0 B ER0
+nanoporous	N AE1 N AH0 P AO2 R Z
+nasas	N AA1 S AH0 Z
+natto	N AE1 T OW0
+nattrass	N AE1 T R AH0 S
+naughties	N AO1 T IY0 Z
+nece	N IY1 S
+negaunee	N AH0 G OW0 N EY1
+negotiables	N IH0 G OW1 SH AH0 B AH0 L Z
+negredo	N EH2 G R EH1 D OW0
+nemerov	N EH1 M ER0 AO2 V
+neologisms	N IY2 OW0 G L AA1 D AH0 S IH0 Z
+nephites	N EH1 F AY0 T S
+neston	N EH1 S T AH0 N
+neurone	N UH0 R OW1 N IY0
+neuropsychology	N UH2 R AH0 S P AH0 K L AA1 B AH0 L IY0
+neurotics	N UH0 R AA1 T IH0 K S
+nevsky	N EH1 V S K IY0
+nfhs	EH1 N F S EH1 S
+ngurah	Y UW1 N R AH0
+nicaea	N IY0 K EY1 AH0
+nicco	N IH1 K OW0
+nif	N IH1 F
+nihilo	N IH0 HH IY1 L OW0
+nikkie	N IH1 K IY0
+nimue	N IH1 M Y UW2
+ninas	N IY1 N AA0 Z
+ningxia	N IH1 NG K IY0 AH0
+nitesh	N AY1 T S HH
+nitromethane	N AY1 T R AH0 M IH0 N TH EY1
+nizam	N IH1 Z AH0 M
+nls	N EH1 L Z
+nnenna	N EH1 N AH0
+nodosum	N OW0 D OW1 S AH0 M
+noels	N OW1 L Z
+noha	N OW1 HH AH0
+nonaka	N AA1 N AH0 K AH0
+nonet	N OW1 N IH0 T
+nonsingular	N AA0 N S IH1 NG G ER0
+nostalgically	N AO2 S T AH0 G L AE1 JH IH0 K IY0
+notarial	N OW0 T AA1 R IY0 AH0 L
+notecard	N OW1 T AH0 K AA2 R D
+nottoway	N AA1 T AH0 W EY0
+novenas	N OW0 V EH1 N AH0 Z
+npn	EH1 N F IH1 N
+ntt	T IY1 T IY1
+nua	N UW1 AH0
+nubia	N UW1 B IY0 AH0
+nudgee	N AH1 JH IY0
+nupur	N UW1 P ER0
+nutanix	N UW1 T AH0 N IH0 K S
+nwachukwu	N W AA2 CH UW0 K OW1
+oakeshott	OW1 K AH0 SH AA2 T
+oarsmen	AO1 R S M AH0 N
+obata	OW0 B AA1 T AH0
+obeah	OW0 B IY1 AH0
+objectivists	AH0 B JH EH1 K T IH0 V IH0 S T S
+oblomov	AA1 B AH0 L AA2 P T UW1
+obscurantist	AH0 B K ER1 SH AH0 N AH0 S T
+obuchi	OW0 B UW1 CH IY0
+octavian	AA1 K T AH0 V IY0 AH0 N
+odinson	AA1 D IH0 N S AH0 N
+odni	AA1 D N IY0
+odysseys	AA1 D AH0 S IY0 Z
+ofall	OW0 F AE1 L
+offical	AO1 F IH0 K AH0 L
+offthe	AO1 F TH
+ogc	AA1 G CH
+okawa	OW2 K AH0 W AA1
+okechukwu	OW2 K AH0 CH UW1 CH UW0 AH0
+okorafor	AA1 K ER0 F AO2 R
+okore	OW0 K AO1 R
+omggg	AA1 G M
+oompa	UW1 M P AH0
+oooohhh	UW1 HH UW0
+oos	UW1 Z
+oostende	OW0 S T EH1 N D
+operand	AA1 P ER0 AH0 N D
+opes	OW1 P AH0 Z
+opl	AA1 P AH0 L
+opossums	AH0 P OW1 Z AH0 M AH0 S
+oppinion	AH0 P IH1 N Y AH0 N
+opteron	AA1 P T ER0 AH0 N
+orangetheory	AO2 R AH0 N EH1 JH IH0 TH ER0 IY0
+orde	AO1 R D
+organised	AO1 R G AH0 N AH0 S T
+organza	AO0 R G AE1 N Z AH0
+orogen	AO1 R AH0 G AH0 N
+osp	AA1 S P
+otec	T OW1 T EH2 K
+othing	AH1 TH IH0 NG
+otunga	OW0 T AH1 NG G AH0
+ouchi	UW1 CH IY0
+ouedraogo	OW0 D R UW1 Y AA0 L OW0
+oughtta	AO1 T AA1 T
+outloud	AW1 T L AW2 T
+outsourcers	AW0 T S AO1 R S ER0 Z
+overdramatic	OW2 V ER0 D R AE2 M AH0 T EH1 D IH0 K
+overexpression	OW2 V ER0 IH0 K S P R EH1 SH AH0 N
+overwater	OW2 V ER0 W EY1 T ER0
+ovipositor	OW2 V IY0 P AA1 Z AH0 P EY2 T ER0
+owi	OW1 W IY0
+owne	OW1 N
+ozonation	AA2 Z OW0 N EY1 SH AH0 N
+padma	P AE1 D M AH0
+pandava	P AA0 N D AA1 V AH0
+panditji	P AA0 N D IY1 T IY0
+panelled	P AE1 N AH0 L D
+panjabi	P AA0 N JH AA1 B IY0
+paramours	P EH1 R AH0 M AO2 R Z
+parer	P EH1 R ER0
+pariser	P AE1 R AH0 S ER0
+passcodes	P AE1 S K OW2 D Z
+patiala	P AA0 T IY0 AA1 L AH0
+patronised	P EY1 T R AH0 N AY2 Z D
+patronus	P EY1 T R AH0 N AH0 S
+pedagogue	P EH1 D AH0 G AO2 G
+peke	P EY1 K
+pelota	P EH0 L OW1 T AH0
+pembrokeshire	P EH2 M B R OW1 IH0 K R IY0
+penkovsky	P EH1 NG K AH0 S K IY0
+penlight	P EH1 L N AY2 T
+penpals	P EH1 N P AH0 L Z
+penstemon	P EH1 N S T IH0 M AH0 N
+pentoxifylline	P EH2 N T AH0 K S IH1 F IH0 L IH0 N S
+perenne	P ER0 EH1 N
+periphrastic	P ER0 IH2 P R AH0 F IH1 S T IH0 K
+permo	P ER1 M OW0
+personages	P ER1 S AH0 N IH0 JH IH0 Z
+personam	P ER1 S AH0 N AH0 M
+peskov	P EH1 S K AA0 V
+pfp	P IY1 F IY1
+pgo	P OW1
+philologists	F IH2 L AH0 G AA1 L AH0 JH IH0 S T S
+phor	F AO1 R
+photic	F OW1 T IH0 K
+photoshoot	F OW2 T OW1 SH AH0 T
+phototherapy	F OW2 T AH0 HH AA1 R T AH0 P IY0
+phq	F AH1 K IY0
+phylogenetically	F AY2 AH0 L AH0 JH AH0 N EH1 T IH0 K L IY0
+phytophthora	F AY2 T AH0 F T AA1 R AH0 W AA2
+pichi	P IH1 K IY0
+pidgeys	P IH1 JH IH0 Z IY0
+pileser	P AY1 L ER0 Z
+pinkers	P IH1 NG K ER0 Z
+pinocchios	P IH0 N AA1 K IY0 OW0 Z
+pinsir	P IH1 N S ER0
+pintos	P IH1 N T OW0 Z
+pitta	P IH1 T AH0
+plantagenets	P L AE1 N T IH0 G AH0 N T IH0 D
+plastique	P L AE1 S T AH0 K
+plataea	P L AE2 T AA1 IY0 AH0
+plebs	P L EH1 B Z
+plekanec	P L EH1 K AH0 N IH0 K
+ples	P L EH1 S
+pluperfect	P L UW1 P ER0 F EH2 K T
+plusses	P L AH1 S AH0 Z
+podmore	P AA1 D M AO0 R
+pointlessly	P OY1 N T L AH0 S L IY0
+pokies	P OW1 K IY0 Z
+polyclonal	P AH0 L IH1 K AH0 L AH0 N
+polyglutamine	P AH0 L IH1 G Y AH0 N T AH0 L IY2 N
+polypodium	P AA2 L IH0 P AH0 D UW1 M AH0
+pontus	P AA1 N T AH0 S
+poobah	P UW1 B AA2
+poot	P UW1 T
+porkpie	P AO1 R K P IY2
+porygon	P AO1 R IY0 G AH0 N
+positioner	P AH0 S IH1 SH AH0 N ER0
+possibilites	P AA1 S AH0 B AH0 L AH0 T S
+postherpetic	P OW2 S T ER0 TH EH1 P T IH0 K
+postural	P AH0 S T UH1 R AH0 L
+potteries	P AA1 T ER0 IY0 Z
+prax	P R AE1 K S
+prayut	P R EY1 AH0 T
+pred	P R EH1 D
+preity	P R AY1 T IY0
+presentism	P R EH1 Z AH0 N T IH2 Z AH0 M
+pricetag	P R AY1 S T AE2 G
+primitives	P R IH1 M AH0 T IH0 V Z
+principes	P R IH1 N S AY2 P S
+prive	P R AY1 V
+pronotum	P R AA1 N AH0 T AH0 M
+protip	P R OW1 T IH0 P
+prudentia	P R UW0 D EH1 N SH AH0
+pruritic	P R UW0 IH1 R IH0 T IH0 K
+prv	P R AE1 V
+psal	S AE1 L
+psychotically	S AY0 K AA1 T IH0 K L IY0
+ptah	T AA1
+publicans	P AH1 B L IH0 K AH0 N Z
+puggy	P AH1 G IY0
+pullo	P UW1 L OW0
+punya	P UW1 N Y AH0
+purbeck	P ER1 B EH0 K
+purch	P ER1 CH
+purpura	P ER0 P UH1 R AH0
+purveyance	P ER0 V EY1 ZH AH0 N
+putri	P UW1 T R IY0
+putti	P AH1 T IY0
+pyridoxine	P IH2 R IH0 D IH1 K S AH0 N
+quadrangle	K W AA1 D R AH0 NG G AH0 L
+quatorze	K W AO1 T ER0 Z
+queening	K W IY1 N IH0 NG
+quezon	K W EH1 Z AA0 N
+quippy	K W IH1 P IY0
+quotidien	K W AA2 T IH0 D IH1 N IY0
+rackmount	R AE1 K M AW2 N T
+ramipril	R AH0 M IH1 P R AH0 L
+rangefinder	R AE1 JH N AH0 F AY2 Z ER0 D
+ranier	R AE1 N IY0 ER0
+rathmines	R AE1 TH M AY2 N Z
+rattlers	R AE1 T L ER0 Z
+ravindra	R AH0 V IH1 N D R AH0
+raymon	R EY1 M AH0 N
+rayville	R EY1 V IH2 L
+razzies	R AE1 Z IY0 Z
+rbc	B R AE1 K S IY0
+rbcs	B R AE1 K S
+rci	R IY1 S IY0
+rcm	EH1 R K
+rcs	EH1 R S IY1 EH1 S
+rdbms	D R AE1 N Z
+reassessments	R IY2 AH0 S EH1 M S T AH0 N T S
+recapitalisation	R IY2 K AE2 P AH0 S T AH0 JH AH0 N EY1 SH AH0 N
+recasts	R IY0 K AE1 S T S
+recessional	R AH0 S EH1 SH AH0 N AH0 L
+reconcilable	R IY2 K AH0 N S IH1 L AH0 B AH0 L
+redditor	R EH1 D AH0 T ER0
+redistributes	R IY0 D IH1 S T R IH0 T AW2 S IH0 Z
+reeded	R IY1 D AH0 D
+regality	R IY0 G AE1 L AH0 T IY0
+rehan	R IY1 HH AE0 N
+reimagines	R IY2 IH0 M EY1 JH AH0 N Z IH0 Z
+reinette	R IY0 IH0 N EH1 T
+rel	R EH1 L
+relining	R IY0 L AY1 N IH0 NG
+removalists	R IY0 M AH1 V AH0 L AH0 S T S
+rentokil	R EH0 N T OW1 K AH0 L
+replicability	R EH2 P L AH0 K AH0 B IH1 L IH0 T IY0
+republique	R IY0 P AH1 K B AH0 L AH0 P
+requestor	R IH0 K W EH1 S T ER0
+responsi	R IY0 S P OW1 N S IY0
+respublica	R IH0 S P AH1 L B IH0 K AH0
+returner	R IH0 T ER1 N ER0
+retweet	R EH1 T W IY2 T
+reuploading	R IY2 P L OW1 D IH0 NG
+revitalising	R IY0 V AY1 T AH0 L AY2 Z IH0 NG
+reworkings	R IY0 W ER1 K IH0 NG Z
+rheological	R IY2 AH0 L AA1 JH IH0 K AH0 L
+rheumy	R UW1 M IY0
+rhymney	R IH1 M N IY0
+rhyolitic	R AY0 AH0 L IH1 T IH0 K
+ricciardo	R IY0 CH AA1 R D OW0
+rifat	R IH1 F AH0 T
+rightwards	R AY1 T W ER0 D Z
+rioja	R IY0 OW1 Y AH0
+riv	R IH1 V
+riverkeeper	R IH1 V ER0 K IY2 P ER0
+rixton	R IH1 K S T AH0 N
+rizwan	R IH1 Z W AE2 N
+rmd	R EH1 M D
+rmi	M R IY1
+rnb	R AE1 N B
+robbert	R AA1 B ER0 T
+rockit	R AA1 K IH0 T
+roids	R OY1 D Z
+rond	R AA1 N D
+ronis	R OW1 N IH0 S
+roorkee	R UH1 R K IY2
+roshni	R AA1 SH N IY0
+rosset	R AA1 S EH0 T
+royalists	R OY1 AH0 L AH0 S T S
+rugeley	R AH1 G IY0 L IY0
+rumba	R AH1 M B AH0
+runic	R UW1 N IH0 K
+rvl	V ER1 L V
+ryoo	R AY1 OW0
+saffiano	S AE2 F IY0 AA1 N OW0
+saham	S AE1 HH AH0 M
+saiful	S EY1 F AH0 L
+sailings	S EY1 L IH0 NG Z
+saira	S EH1 R AH0
+salar	S AA0 L AA1 R
+salford	S AE1 L F ER0 D
+salicylic	S AH0 L IH1 S IH0 K L IY0
+saliency	S EY1 L Y AH0 N S IY0
+salvator	S AE1 L V AH0 T ER0
+samaj	S AE1 M EY0 JH
+samphan	S AE1 M F AH0 N
+sandworm	S AE1 N D W ER0 M
+sanitization	S AE2 N IH0 T IH0 Z EY1 SH AH0 N
+sarcomas	S AA0 R K OW1 M AH0 Z
+sarfaraz	S AA0 R F AA1 R Z
+sarkodie	S AA0 R K OW1 D IY0
+sasami	S AA0 S AA1 M IY0
+sastry	S AE1 S T R IY0
+satake	S AE1 T AH0 K IY0
+sathi	S AE1 TH IY0
+scabrous	S K AE1 B R AH0 S
+scamming	S K AE1 M IH0 NG
+scenes	S IY1 N Z
+schakowsky	SH AH0 K AO1 F S K IY0
+scheveningen	SH EH1 V IH0 N IH0 N JH
+scottsboro	S K AO2 T S B AO1 R G OW0
+scrapple	S K R AE1 P AH0 L
+seau	S UW1
+secreta	S EH0 K R IY1 T AH0
+seculars	S EH1 K Y AH0 L ER0 Z
+secundus	S EH1 K AH0 N D AH0 S
+seeya	S IY1 AH0
+sefer	S EH1 F ER0
+seijun	S AY1 JH AH0 N
+seir	S IY1 R
+seismically	S AY0 S M IH1 S K AH0 L IY0
+seismicity	S AY0 S M IH1 S AH0 T IY0
+selanne	S EH1 L AH0 N
+semillon	S EH1 M IH0 L AO0 N
+semipermeable	S EH2 M IY0 S P EH1 R AH0 M
+senates	S EH1 N AH0 T S
+senhor	S EH1 N HH ER0
+sensa	S EH1 N S AH0
+sensex	S EH1 N S EH2 K S
+sensorial	S EH0 N S AO1 R IY0 AH0 L
+septuplets	S EH1 P T AH0 P AH0 L T S
+servitors	S ER1 V AH0 T ER0 Z
+setrakian	S EH0 T R EY1 K IY0 AH0 N
+sfmta	S F EH1 M P T AH0
+shabana	SH AH0 B AE1 N AH0
+shackley	SH AE1 K L IY0
+shammai	SH AE1 M AY0
+sharingan	SH EH1 R IH0 NG G AH0 N
+shax	SH AE1 K S
+shazier	SH EY1 Z IY0 ER0
+shd	SH IY1 JH IY1
+shehbaz	SH EH1 B AH0 Z
+shinhan	SH IH1 N AH0 N
+shinigami	SH IH0 N IH0 G AA1 M IY0
+shino	SH IY1 N OW0
+shittiest	SH IH1 T IY0 AH0 S T
+shuriken	SH UH1 R IH0 K AH0 N
+shuto	SH UW1 T OW0
+sicking	S IH1 K IH0 NG
+sickos	S IH1 K OW0 Z
+sidenote	S AY1 D N OW2 T
+sidewall	S AY1 D W AO2 L
+sidings	S AY1 D IH0 NG Z
+sigiriya	S IH0 JH IH1 R IY0 AH0
+silenzio	S IH0 L EH1 N Z IY0 OW0
+sisodia	S IY0 S OW1 D IY0 AH0
+sjw	JH IY1 W AH1 N K Y UW1
+skaven	S K EY1 V AH0 N
+skiathos	S K AY1 AH0 TH OW2 Z
+skippered	S K IH1 P ER0 D
+skriver	S K R AY1 V ER0
+skywatchers	S K AY1 W AA2 K ER0 Z
+sleeving	S L IY1 V IH0 NG
+slopping	S L AA1 P IH0 NG
+smic	S M IH1 K
+smo	S M UW1
+smokescreens	S M OW2 K S EH1 R IH0 K AH0 N Z
+smokin	S K AH1 M IH0 N
+smoove	S UW1 M V
+smrs	S M ER1 S
+snarf	S N AA1 R F
+sneezy	S N IY1 Z IY0
+snowboarding	S N OW1 B AO2 R D IH0 NG
+snowcapped	S N OW1 K AE2 P T
+snowdrops	S N OW1 D R AA2 P S
+sns	S IY1 N EY1 S
+soas	S OW1 S
+softeners	S AO1 F AH0 N T ER0 Z
+soken	S OW1 K AH0 N
+solange	S OW1 L AA0 NG
+somi	S OW1 M IY0
+sonnabend	S AA1 N AH0 B AH0 N D
+sorata	S AO0 R AA1 T AH0
+sou	S UW1
+sounders	S AW1 N D ER0 Z
+soundless	S AW1 N D L AH0 S
+southaven	S AW1 TH AH0 V IH0 N
+southwesterly	S AW2 TH W EH1 S T ER0 L IY0
+spacetime	S P EY1 S T AY2 M
+spandrel	S P AE1 N D R AH0 L
+sparkler	S P AA1 R K L ER0
+specialisations	S P EH2 SH AH0 L AH0 Z EY1 SH AH0 N Z
+specificities	S P AH0 S IH1 F IH0 T IH0 K S
+specky	S P EH1 K IY0
+spectres	S P EH1 K T ER0 Z
+spermaceti	S P ER0 M AA0 T S IY1 AH0
+spicata	S P IY0 K AA1 T AH0
+spiders	S P AY1 D ER0 Z
+spittin	S P IH1 T IH0 N
+spleens	S P L IY1 N Z
+splendour	S P L EH1 N D AW0 ER0
+spooktacular	S P UW1 T K AH0 P L EY2 CH ER0
+sporter	S P AO1 R T ER0
+spose	S P OW1 Z
+sqn	S K AA1 N
+sss	S IY1 S IY1 EH1 S
+sst	S T R IY1 T
+ssts	S T IY1 EH1 N S IY1
+stallholder	S T AO1 L HH OW2 L D ER0
+standart	S T AE1 N D AA2 R T
+statured	S T AE1 CH ER0 D
+stenhousemuir	S T EH2 N HH AW2 Z M EH1 SH ER0
+stenning	S T EH1 N IH0 NG
+stevia	S T IY1 V IY0 AH0
+stippled	S T IH1 P AH0 L D
+stoichkov	S T OW1 CH IH0 K
+striping	S T R AY1 P IH0 NG
+stubbing	S T AH1 B IH0 NG
+studier	S T UW1 D IY0 ER0
+stylez	S T AY1 L Z
+stylo	S T EY1 L OW0
+subequal	S UW1 B IH0 K W AH0 L
+subfolders	S AH1 B F L AA2 D ER0 Z
+subnormal	S AH1 B N AO2 R M
+subscales	S AH0 B S K EY1 L Z
+subtitling	S AH1 B T AH0 T AH0 L IH0 NG
+suffusion	S AH0 F Y UW1 ZH AH0 N
+sumptuary	S AH1 M P CH ER0 AH0
+sunstein	S AH1 N S T IY2 N
+superbad	S UW1 P ER0 B AE2 D
+supergirl	S UW1 P ER0 JH ER0
+supermoto	S UW2 P ER0 M OW1 T OW0
+suppleness	S AH1 P L AH0 N AH0 S
+supraorbital	S UW2 P ER0 R AY1 AH0 B AH0 L T
+suprise	S UW1 P R AY0 Z
+surekha	S ER0 IY1 K AH0
+surfs	S ER1 F S
+susp	S AH1 S P
+swfs	S W AH1 F S
+swingy	S W IH1 N JH IY0
+symbolised	S IH1 M B AH0 L AH0 S T
+syntactically	S IH0 N T AE1 K T IH0 K L IY0
+sytycd	S IH1 T S T IH0 K
+szechuan	SH EH1 CH AH0 N
+tado	T AA1 D OW0
+tailgated	T EY1 L G EY2 T AH0 D
+tailgaters	T EY1 L G EY2 T ER0 Z
+taiz	T EY1 Z
+takhar	T AE1 K HH AA0 R
+taman	T EY1 M AH0 N
+tambov	T AE1 M B AA2 P
+tamela	T AH0 M EH1 L AH0
+tameside	T EY1 M Z AH0 D EH2 S
+tamim	T AE1 M IH0 M
+tamworth	T AE1 M W ER2 TH
+tanegashima	T AA2 N IH0 G AH0 M IY1 SH AH0
+tanzanians	T AE0 N Z EY1 N IY0 AH0 N Z
+tarantella	T EH2 R AH0 N T EH1 L AH0
+tauntaun	T AW0 N T EY1 N
+tawadros	T OW0 AE1 D R OW0 S
+tda	D EY1
+tegen	T EH1 G AH0 N
+teleports	T EH1 L AH0 P AO2 R T S
+teletubby	T EH1 L AH0 T B W IY0
+tels	T EH1 L Z
+tercentenary	T EH2 R S IH0 N T EH1 N ER0 IY0
+teresina	T EH2 R IH0 S IY1 N AH0
+terminalia	T EH2 R M AH0 N EY1 L Y AH0
+terpenes	T EH1 R P IY0 N AH0 S
+terrasse	T EH1 R AH0 S
+territorials	T EH2 R AH0 T AO1 R IY0 AH0 L Z
+terrorising	T EH1 R ER0 AY2 Z IH0 NG
+tert	T ER1 T
+tetsuro	T EH1 T S UW0 R OW0
+thalys	TH EY1 L IY0 Z
+theif	TH IY1 F
+themselfs	TH EH1 M S L AH0 F S
+thermite	TH ER1 M AY2 T
+thethe	DH EH1 TH
+thiess	TH IY1 S
+thinkable	TH IH1 NG K AH0 B AH0 L
+thnx	TH EH1 NG K S
+thry	TH R AY1
+thurles	TH ER1 L Z
+tiana	T IY0 AA1 N AH0
+tigerdirect	T AY1 G D ER0 EH2 K T
+tila	T IY1 L AH0
+timolol	T IH1 M AH0 L AO2
+timotheus	T IH0 M OW1 DH IY0 AH0 S
+tings	T IH1 NG Z
+tities	T AY1 T IY0 Z
+tiwi	T IY1 W IY0
+tlaib	T AE1 L B
+tlaxcala	T L AE0 K S K AA1 L AH0
+tnp	T IY1 P IY1
+toilette	T OW0 IH1 L T EY2
+tombaugh	T AA1 M B AO2
+toolshed	T UW1 L SH T
+toonami	T UW0 N OW1 M IY0
+toontown	T UW1 N T AW2 N
+torne	T AO1 R N
+torrio	T AO1 R IY0 OW0
+tortosa	T AO0 R T OW1 S AH0
+tousled	T UW1 S AH0 L D
+towelettes	T OW1 L IY0 AH0 T S
+towline	T AW1 L AY2 N
+trademarking	T R AH0 D AE1 M ER0 AE2 K IH0 NG
+trailheads	T R EY1 L HH EH2 D Z
+transgenders	T R AE0 N S JH EH1 N D ER0 Z
+trapdoor	T R AE1 P D AO2 R
+trashcans	T R AE1 SH K AH0 N Z
+tredinnick	T R EH1 D IH0 N IH0 K
+trialled	T R AY1 AH0 L D
+tributing	T R IH1 B Y UW0 T IH0 NG
+triffids	T R IH1 F AH0 S T
+trimethoprim	T R IH1 M IH0 TH AH0 M P ER2 TH
+tropa	T R OW1 P AH0
+trumpington	T R AH1 M P IH0 NG T AH0 N
+tryptophan	T R IH1 T P AH0 HH AE0 N
+tta	T AA1
+ttv	T IY1 V IY1
+tumbledown	T AH1 M B AH0 L D AW2 N
+tunics	T UW1 N IH0 K S
+tutorship	T UW1 T ER0 SH IH2 P
+tweeks	T W IY1 K S
+tyneside	T AY1 N S AY2 D
+tyt	T AY1 T
+uaap	W EY1 AA2 P
+uab	W AA1 B
+ubah	Y UW1 B AH0
+ubangi	UW0 B AA1 N JH IY0
+ucar	Y UW1 K AA2 R
+ucsd	AH1 K S T
+udderly	AH1 D ER0 L IY0
+ughhh	AH1 G
+ume	Y UW1 M
+umrah	AH1 M R AH0
+unassembled	AH2 N AH0 S EH1 M B AH0 D AH0 L
+unblockable	AH0 N B L AA1 K AH0 B AH0 L
+uncomplaining	AH0 N K AA1 M P L AH0 N IH0 NG
+undergird	AH1 N D ER0 JH ER0 D
+undersurface	AH2 N D ER0 S AH0 F ER1 S AH0
+undimmed	AH0 N D M EH1 D
+unencrypted	AH2 N IH0 N K R IH1 P T IH0 D
+unipolar	Y UW1 N IH0 P L AO2 R
+unparliamentary	AH2 N P ER0 K L IY0 AE1 N ER0 T IY0 N
+unpowered	AH0 N P AW1 ER0 D
+unpreventable	AH2 N P R IH0 V EH1 N T AH0 B AH0 L
+unresolvable	AH0 N R IH0 S AH1 L AH0 B AH0 P
+unrivalled	AH0 N R IH0 V AA1 L D
+unschooled	AH0 N SH OW1 L D
+unsprung	AH0 P S N R AH1 JH
+upsides	AH1 P S AY1 D Z
+upskirts	AH1 P S K AA2 R T S
+ursprung	ER0 S P R AH1 NG
+uruk	Y UW1 R AH0 K
+usas	Y UW1 S AA0 Z
+uselessly	Y UW1 S AH0 L S L IY0
+uteruses	Y UW1 T ER0 S UW2 Z
+vaganova	V AA0 G AA0 N OW1 V AH0
+vaginas	V AH0 JH IY1 N AH0 S
+valtteri	V AA0 L T ER1 IY0
+valvetrain	V AE2 L T R EY1 AH0 N
+vantablack	V AE2 N T AE1 B L AE0 K
+vaudois	V AA0 D UW1 IH0 S
+vaw	V AA1
+vdf	V IY1 D IY1
+veera	V IH1 R AH0
+vegetated	V EH1 JH AH0 T EY2 T IH0 D
+velia	V EY1 L Y AH0
+velshi	V EH1 L SH IY0
+vente	V EH1 N T IY0
+vestry	V EH1 S T R IY0
+viaje	V AY1 JH
+vidocq	V IH1 D OW0 K
+vietto	V IY0 EH1 T OW0
+viewfinders	V Y UW1 F AY2 N D ER0 Z
+vignoles	V IH1 G N AH0 L Z
+virchow	V ER1 CH OW0
+virions	V IH1 R IY0 AH0 N Z
+vmworld	V M AH1 R L D
+volusia	V AH0 L UW1 ZH AH0
+vonn	V AA1 N
+voort	V UH1 R T
+vsr	K S ER1 V
+waddling	W AA1 D L IH0 NG
+wagh	W AE1 G
+wailua	W EY0 L UW1 Y AH0
+waitomo	W AA0 T OW1 M OW0
+wakefulness	W EY1 K AH0 F S AH0 N AH0 L Z
+wallahs	W AO1 L AH0 Z
+wapa	W AA1 P AH0
+warbeck	W AO1 R B EH2 K
+warbirds	W AO1 R B ER2 D Z
+waterparks	W AO1 T ER0 P AA2 R K S
+watty	W AA1 T IY0
+waxworks	W AA1 K S W ER2 K S
+wdiv	D W IH1 V IH0 D
+weatherproofing	W EH1 DH ER0 P R UW2 D IH0 NG
+webapp	W EH1 B AH0 P
+webstore	W EH1 B S T AO2 R
+weightloss	W EY1 T L AH0 S
+westhill	W EH1 S T HH IH2 L
+wether	W EH1 DH ER0
+wfaa	F W AA1
+whaat	W AA1 T
+wheelhouse	W IY1 L HH AW2 S
+whorehouses	HH AO1 R HH AW2 S IH0 Z
+wickford	W IH1 K F ER0 D
+wildstar	W AY1 L D S T AA2 R
+willams	W IH1 L AH0 M Z
+winchesters	W IH1 NG K AH0 S T ER0 Z
+windings	W AY1 N D IH0 NG Z
+wiston	W IH1 S T AH0 N
+withdrawls	W IH1 TH D R AO2 L Z
+wnyc	W IH1 N IH0 K
+wobblies	W AA1 B AH0 L IY0 Z
+wobbuffet	W AA1 B AH0 F EH2 T AH0 D
+wonna	W AA1 N AH0
+woollies	W UH1 L IY0 Z
+wordings	W ER1 D IH0 NG Z
+workup	W ER1 K AH2 P
+workwear	W ER1 K W EH2 R
+woul	W UW1 L
+wriggled	R IH1 G AH0 L D
+wud	W AH1 D
+wwn	W AH1 N
+wycherley	W AY1 K ER0 L IY0
+wynnewood	W IH1 N W UH2 D
+xar	Z AA1 R
+xbiz	Z B IH1 G Z AH0 N
+xlii	Z K L AY1
+xlix	Z L IH1 K S
+xmax	Z AE1 M K S
+yamagishi	Y AA2 M AH0 JH IY1 S IY0
+yapper	Y AE1 P ER0
+yellowy	Y EH1 L OW0 IY0
+yelps	Y EH1 L P S
+ynys	IH1 N IH0 S
+yoing	Y AA1 IH0 NG
+yojimbo	Y OW0 IH0 M B OW1
+yorkist	Y AO1 R K IH0 S T
+yorkville	Y AO1 R K V IH2 L
+yota	Y OW1 T AH0
+yovani	Y OW0 V AA1 N IY0
+ytb	IH1 T B
+yuchi	Y UW1 CH IY0
+yuffie	Y AH1 F IY0
+yus	Y AH1 S
+yusupov	Y UW1 S AH0 P Y UW2 V
+yutang	Y AH1 T AA0 NG
+zahra	Z AA1 R AH0
+zamasu	Z AA0 M AA1 S UW0
+zayn	Z EY1 N
+zibanejad	Z AY0 B AE1 N IH0 D
+zoonotic	Z UW2 N AA1 T IH0 K
+zwickau	Z W IH1 K OW0

@@ -1,0 +1,23 @@
+# Pronunciations that CMU lacks or gets wrong for poetry.
+# Same format as cmudict.dict: word, then ARPAbet phonemes. Entries here win over CMU.
+o'er AO1 R
+e'er EH1 R
+ne'er N EH1 R
+e'en IY1 N
+whene'er W EH0 N EH1 R
+where'er W EH0 R EH1 R
+howe'er HH AW0 EH1 R
+ta'en T EY1 N
+'neath N IY1 TH
+'gainst G EH1 N S T
+'twere T W ER1
+'twill T W IH1 L
+'mid M IH1 D
+'midst M IH1 D S T
+'twixt T W IH1 K S T
+thro' TH R UW1
+heav'n HH EH1 V N
+ev'ry EH1 V R IY0
+pow'r P AW1 R
+flow'r F L AW1 R
+goin G OW1 IH0 N

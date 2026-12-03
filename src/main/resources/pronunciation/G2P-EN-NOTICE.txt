@@ -1,0 +1,7 @@
+g2p-en.bin contains the trained weights of g2p_en 2.1.0
+(https://github.com/Kyubyong/g2p), by Kyubyong Park and Jongseok Kim,
+converted to a plain binary format. NeuralG2p.java is a Java port of its
+inference code.
+
+g2p_en is licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
