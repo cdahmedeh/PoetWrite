@@ -30,7 +30,7 @@ import java.net.URL;
 public final class Icons {
     private Icons() {}
 
-    public static Icon poemMenu() { return svg("file.svg"); }
+    public static Icon poemMenu() { return svg("poem.svg"); }
     public static Icon newPoem()  { return svg("new.svg"); }
     public static Icon open()     { return svg("open.svg"); }
     public static Icon save()     { return svg("save.svg"); }

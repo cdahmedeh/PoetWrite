@@ -61,6 +61,8 @@ public final class Theme {
     public static final Color EDITOR_TEXT = new Color(65, 65, 65);
     public static final Color EDITOR_CURRENT_LINE = new Color(250, 245, 250);
     public static final Color EDITOR_CARET = new Color(80, 80, 80);
+    public static final Color EDITOR_PROMPT = new Color(0xB4B4B4);          // the welcome prompt
+    public static final Color EDITOR_PROMPT_ACCENT = new Color(0xA599B8);   // its *typing*, *Ctrl+Space*: the lavender of rhyme group A
 
     // Space around the text. The gutter supplies the gap on the left and the
     // header strip the space on top.
@@ -142,7 +144,8 @@ public final class Theme {
 
     public static final int WIZARD_ICON_SIZE = 16;
     public static final int WIZARD_ICON_GAP = 6;
-    public static final float WIZARD_ICON_OPACITY = 0.5f;
+    // Full strength: at 16 px on a normal-DPI screen, fainter icons blur.
+    public static final float WIZARD_ICON_OPACITY = 1f;
 
     // How often the "Searching..." dots cycle.
     public static final int WIZARD_DOTS_MS = 350;

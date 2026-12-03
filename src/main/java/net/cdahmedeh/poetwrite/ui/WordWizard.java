@@ -95,10 +95,17 @@ final class WordWizard implements WizardFlow {
     private static final int MAX_SENSES_SHOWN = 3;
     private static final int MAX_SAMPLE = 12;
 
-    private static final String RHYME_ICON = "icons/rhymes.svg";
-    private static final String MEANS_ICON = "icons/dictionary.svg";
+    // Icons for the options in each pane. Rows that are the poem's own lines
+    // and words, and results, have none.
+    private static final String RHYME_ICON = "icons/rhyme.svg";
     private static final String FIND_ICON = "icons/find.svg";
-    private static final String START_ICON = "icons/alliteration.svg";
+    private static final String START_ICON = "icons/start-like.svg";
+    private static final String PREVIOUS_LINE_ICON = "icons/previous-line.svg";
+    private static final String NEXT_LINE_ICON = "icons/next-line.svg";
+    private static final String SPECIFIC_LINE_ICON = "icons/specific-line.svg";
+    private static final String PATTERN_ICON = "icons/pattern.svg";
+    private static final String MEANS_ICON = "icons/means.svg";
+    private static final String ANY_WORD_ICON = "icons/any-word.svg";
 
     private enum Step { RHYME, PATTERN, LINE, MEANS, ANY, FIND, START }
 
@@ -206,11 +213,13 @@ final class WordWizard implements WizardFlow {
     private List<Choice> targetRows() {
         int caretLine = editor.getCaretLineNumber();
         return List.of(
-                lineChoice(Strings.WIZARD_PREVIOUS_LINE, nearestLine(caretLine, -1), Strings.PREVIEW_NO_LINE_ABOVE),
-                lineChoice(Strings.WIZARD_NEXT_LINE, nearestLine(caretLine, +1), Strings.PREVIEW_NO_LINE_BELOW),
-                Choice.of(Strings.WIZARD_SPECIFIC_LINE, Step.LINE)
+                lineChoice(Strings.WIZARD_PREVIOUS_LINE, nearestLine(caretLine, -1), Strings.PREVIEW_NO_LINE_ABOVE)
+                        .withIcon(PREVIOUS_LINE_ICON),
+                lineChoice(Strings.WIZARD_NEXT_LINE, nearestLine(caretLine, +1), Strings.PREVIEW_NO_LINE_BELOW)
+                        .withIcon(NEXT_LINE_ICON),
+                Choice.of(Strings.WIZARD_SPECIFIC_LINE, Step.LINE).withIcon(SPECIFIC_LINE_ICON)
                         .withPreview(Popups.preview().heading(Strings.WIZARD_SPECIFIC_LINE).paragraph(Strings.ABOUT_SPECIFIC_LINE).fragment()),
-                patternChoice());
+                patternChoice().withIcon(PATTERN_ICON));
     }
 
     /**
@@ -237,10 +246,11 @@ final class WordWizard implements WizardFlow {
         List<Choice> rows = new ArrayList<>();
         rows.add(meansRow().withPreview(about(Strings.WIZARD_MEANS, Strings.ABOUT_MEANS)));
         for (Link link : RHYME_LINKS) {
-            rows.add(Choice.of(rhymeLinkLabel(link), new RhymeLink(link))
+            rows.add(Choice.of(rhymeLinkLabel(link), new RhymeLink(link)).withIcon(linkIcon(link))
                     .withPreview(about(rhymeLinkLabel(link), rhymeLinkAbout(link))));
         }
-        rows.add(Choice.of(Strings.WIZARD_ANY_WORD, Step.ANY).withPreview(about(Strings.WIZARD_ANY_WORD, Strings.ABOUT_ANY_WORD)));
+        rows.add(Choice.of(Strings.WIZARD_ANY_WORD, Step.ANY).withIcon(ANY_WORD_ICON)
+                .withPreview(about(Strings.WIZARD_ANY_WORD, Strings.ABOUT_ANY_WORD)));
         return rows;
     }
 
@@ -249,6 +259,27 @@ final class WordWizard implements WizardFlow {
 
     private static String about(String heading, String text) {
         return Popups.preview().heading(heading).paragraph(text).fragment();
+    }
+
+    /** The icon for a dictionary link, the same wherever the wizard offers it. */
+    private static String linkIcon(Link link) {
+        return switch (link) {
+            case SAME_MEANING -> "icons/same-meaning.svg";
+            case OPPOSITE -> "icons/opposite.svg";
+            case NARROWER -> "icons/kinds.svg";
+            case BROADER -> "icons/broader.svg";
+            case PARTS -> "icons/parts.svg";
+            case WHOLES -> "icons/contains.svg";
+            case ASSOCIATED -> "icons/associated.svg";
+        };
+    }
+
+    private static String kindIcon(Kind kind) {
+        return switch (kind) {
+            case SOUNDS_THE_SAME -> "icons/sounds-same.svg";
+            case SOUNDS_LIKE -> "icons/sounds-like.svg";
+            default -> linkIcon(kind.link);
+        };
     }
 
     private static String rhymeLinkLabel(Link link) {
@@ -603,7 +634,7 @@ final class WordWizard implements WizardFlow {
                     sample.append(Popups.escape(found.get(i).word()));
                 }
                 if (found.size() > MAX_SAMPLE) sample.append("...");
-                rows.add(Choice.of(kindLabel(kind), new FindKind(word, kind, found))
+                rows.add(Choice.of(kindLabel(kind), new FindKind(word, kind, found)).withIcon(kindIcon(kind))
                         .withDetail(String.valueOf(found.size()))
                         .withPreview(Popups.preview().heading(Strings.PREVIEW_KIND.formatted(kindLabel(kind), word))
                                 .paragraph(sample.toString()).fragment()));

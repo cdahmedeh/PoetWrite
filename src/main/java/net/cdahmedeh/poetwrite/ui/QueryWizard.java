@@ -62,6 +62,7 @@ final class QueryWizard extends JPanel {
     private static final Object LOADING = new Object();
 
     private static final Map<String, Icon> ICONS = new HashMap<>();
+    private static final String SEARCH_ICON = "icons/search.svg";
 
     private final WizardFlow flow;
     private final Runnable layoutChanged;
@@ -286,9 +287,7 @@ final class QueryWizard extends JPanel {
                 field.setFont(QueryWizard.this.getFont());
                 field.setBackground(Theme.WIZARD_FIELD_BACKGROUND);
                 field.putClientProperty("JTextField.placeholderText", Strings.WIZARD_PLACEHOLDER);
-                field.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.WIZARD_BORDER),
-                        BorderFactory.createEmptyBorder(6, 9, 5, 6)));
+                field.setBorder(BorderFactory.createEmptyBorder(6, Theme.WIZARD_ICON_GAP, 5, 6));
                 field.getDocument().addDocumentListener(new DocumentListener() {
                     @Override public void insertUpdate(DocumentEvent e) { refresh(); }
                     @Override public void removeUpdate(DocumentEvent e) { refresh(); }
@@ -296,7 +295,16 @@ final class QueryWizard extends JPanel {
                 });
                 field.addActionListener(e -> commit());
                 emptyBackspaceGoesBack(field);
-                add(field, BorderLayout.NORTH);
+
+                // A magnifying glass before the field, like a search box.
+                JLabel glass = new JLabel(icon(SEARCH_ICON));
+                glass.setBorder(BorderFactory.createEmptyBorder(0, 9, 0, 0));
+                JPanel search = new JPanel(new BorderLayout());
+                search.setBackground(Theme.WIZARD_FIELD_BACKGROUND);
+                search.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.WIZARD_BORDER));
+                search.add(glass, BorderLayout.WEST);
+                search.add(field, BorderLayout.CENTER);
+                add(search, BorderLayout.NORTH);
             } else {
                 field = null;
             }
