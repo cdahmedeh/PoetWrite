@@ -55,6 +55,8 @@ public final class MainWindow {
     private final EditorArea editor = new EditorArea();
     private final PoemGutter gutter = new PoemGutter(editor);
     private final Worker worker = new Worker();
+    // PoetWrite's AI: set up and started only when asked for.
+    private final AiService ai = new AiService();
     private final AnalysisRunner analysis = new AnalysisRunner(worker, editor::getText, result -> {
         gutter.setAnalysis(result);
         editor.setAnalysis(result);
@@ -67,6 +69,7 @@ public final class MainWindow {
     private File lastFolder;
 
     public MainWindow() {
+        Runtime.getRuntime().addShutdownHook(new Thread(ai::stop, "PoetWrite AI shutdown"));
         buildFrame();
         buildEditor();
         buildMenu();
@@ -136,11 +139,37 @@ public final class MainWindow {
                 openWizard();
             }
         });
+        installRightClick();
     }
 
     /** Opens the autocomplete wizard at the caret. */
     private void openWizard() {
-        WizardPopup.show(editor, close -> new WordWizard(editor, analysis.latest(), worker, close));
+        WizardPopup.show(editor, close -> new WordWizard(editor, analysis.latest(), worker, ai, close, false));
+    }
+
+    /**
+     * A right-click opens the same wizard at the mouse, with cut, copy and
+     * paste first, as a context menu has them. The caret moves to the
+     * click, unless the click is in the selection.
+     */
+    private void installRightClick() {
+        editor.setPopupMenu(null);      // RSyntaxTextArea's own menu
+        editor.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mousePressed(java.awt.event.MouseEvent e) { maybeOpen(e); }
+            @Override public void mouseReleased(java.awt.event.MouseEvent e) { maybeOpen(e); }
+
+            // The menu's trigger is the press on some systems, the release on others.
+            private void maybeOpen(java.awt.event.MouseEvent e) {
+                if (!e.isPopupTrigger()) return;
+                int offset = editor.viewToModel2D(e.getPoint());
+                if (offset >= 0 && (offset < editor.getSelectionStart() || offset > editor.getSelectionEnd())) {
+                    editor.setCaretPosition(offset);
+                }
+                editor.requestFocusInWindow();
+                WizardPopup.show(editor, close -> new WordWizard(editor, analysis.latest(), worker, ai, close, true),
+                        e.getPoint());
+            }
+        });
     }
 
     /**
@@ -173,8 +202,16 @@ public final class MainWindow {
         poemMenu.add(menuItem(Strings.MENU_SAVE_AS, Icons.saveAs(),
                 KeyStroke.getKeyStroke(KeyEvent.VK_S, shortcut | InputEvent.SHIFT_DOWN_MASK), this::saveAs));
         poemMenu.addSeparator();
+        poemMenu.add(menuItem(Strings.MENU_PREFERENCES, Icons.preferences(),
+                KeyStroke.getKeyStroke(KeyEvent.VK_COMMA, shortcut), () -> PreferencesWindow.show(frame, ai)));
+        poemMenu.addSeparator();
         poemMenu.add(menuItem(Strings.MENU_EXIT, Icons.exit(),
                 KeyStroke.getKeyStroke(KeyEvent.VK_Q, shortcut | InputEvent.ALT_DOWN_MASK), this::requestExit));
+
+        // On a Mac, the application menu's Settings... too.
+        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.APP_PREFERENCES)) {
+            Desktop.getDesktop().setPreferencesHandler(e -> PreferencesWindow.show(frame, ai));
+        }
 
         JMenuBar menuBar = new JMenuBar();
         menuBar.add(poemMenu);
@@ -258,6 +295,7 @@ public final class MainWindow {
         if (!confirmDiscardChanges()) {
             return;
         }
+        ai.shutdown();
         frame.dispose();
         System.exit(0);
     }
@@ -274,7 +312,7 @@ public final class MainWindow {
         editor.setText(newFile.text());
         editor.setCaretPosition(0);
         editor.discardAllEdits();
-        editor.promptIfEmpty();
+        editor.poemLoaded();
         updateTitle();
     }
 

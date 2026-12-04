@@ -56,6 +56,15 @@ interface WizardFlow {
             return new Choice(label, null, false, false, null, null, null);
         }
 
+        /** A thin line between groups of rows; it can't be chosen. */
+        static Choice separator() {
+            return new Choice("", null, false, false, SEPARATOR, null, null);
+        }
+
+        boolean isSeparator() {
+            return value == SEPARATOR;
+        }
+
         Choice withIcon(String icon) {
             return new Choice(label, icon, enabled, muted, value, preview, detail);
         }
@@ -73,11 +82,55 @@ interface WizardFlow {
         }
     }
 
+    /** The value of a separator row. */
+    Object SEPARATOR = new Object();
+
+    /**
+     * The value of a row that, chosen, fills its own pane again rather than
+     * going on: "generate more". Runs {@code before} first.
+     */
+    record Refresh(Runnable before) {}
+
+    /**
+     * A row's value that can be highlighted, to read its preview and see
+     * it in the poem, but not chosen: something still being written.
+     */
+    interface Inert {}
+
+    /** The plainest inert value, for a row that's only to be read. */
+    Inert INERT = new Inert() {};
+
+    static boolean inert(Object value) {
+        return value instanceof Inert;
+    }
+
+    /** Whether the pane after this chain is wide, for rows of whole lines. */
+    default boolean wide(List<Choice> chain) {
+        return false;
+    }
+
+    /**
+     * Whether the pane after this chain's field is for writing a few words
+     * (a topic, a question) rather than looking up one: it's wider, so
+     * they fit.
+     */
+    default boolean writing(List<Choice> chain) {
+        return false;
+    }
+
     /** Whether there's another pane after this chain; if not, the chain is complete. */
     boolean hasNext(List<Choice> chain);
 
     /** Whether the pane after this chain has a text field to search with. */
     boolean searches(List<Choice> chain);
+
+    /**
+     * The grey hint in that field while it's empty: what to type there,
+     * "a topic, like sad about trees...".
+     */
+    default String placeholder(List<Choice> chain) {
+        return Strings.WIZARD_PLACEHOLDER;
+    }
 
     /**
      * The rows of the pane after this chain, for what's typed in its field
@@ -86,9 +139,43 @@ interface WizardFlow {
      */
     void rows(List<Choice> chain, String typed, Consumer<List<Choice>> deliver);
 
+    /**
+     * What the last choice of this chain would do to the poem: the editor
+     * shows it faded while the row is highlighted, and the wizard makes it
+     * when the row is chosen, before {@link #finish}. Null for nothing.
+     * Called with the poem as it is, without any preview in it.
+     */
+    default Edit edit(List<Choice> chain) {
+        return null;
+    }
+
+    /** A row was highlighted (the last of the chain): show what it points at, if anything. */
+    default void highlighted(List<Choice> chain) {
+    }
+
+    /**
+     * What the footer of the preview box says for this highlighted row, or
+     * null for the wizard's own ("Enter to apply, Esc to discard" for a
+     * row with an edit).
+     */
+    default String hint(List<Choice> chain) {
+        return null;
+    }
+
     /** The chain is complete. */
     void finish(List<Choice> chain);
 
-    /** The wizard was closed without finishing. */
+    /** A pane was taken away (going back): stop any work for it. */
+    default void paneClosed() {
+    }
+
+    /** Escape: the wizard closes without finishing. */
     void cancel();
+
+    /**
+     * The wizard has gone, for whatever reason: finished, cancelled, or
+     * closed because the poem was clicked. Stop all work.
+     */
+    default void closed() {
+    }
 }

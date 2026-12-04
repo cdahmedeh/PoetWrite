@@ -94,7 +94,8 @@ final class Decomposer {
             Map.entry(Pattern.compile("ence$"), "ense"));
 
     private final CmuDictionary dictionary;
-    private final Map<String, Option> memo = new HashMap<>();
+    // Synchronized: the AI assistant checks lines on its own thread.
+    private final Map<String, Option> memo = java.util.Collections.synchronizedMap(new HashMap<>());
 
     Decomposer(CmuDictionary dictionary) {
         this.dictionary = dictionary;

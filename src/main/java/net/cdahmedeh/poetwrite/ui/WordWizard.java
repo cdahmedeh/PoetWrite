@@ -28,6 +28,8 @@ import net.cdahmedeh.poetwrite.lexicon.Lexicon;
 import net.cdahmedeh.poetwrite.lexicon.Lexicon.Link;
 import net.cdahmedeh.poetwrite.lexicon.Lexicon.Related;
 import net.cdahmedeh.poetwrite.lexicon.Lexicon.Sense;
+import net.cdahmedeh.poetwrite.poem.Poem;
+import net.cdahmedeh.poetwrite.poem.PoemParser;
 import net.cdahmedeh.poetwrite.pronunciation.Pronunciation;
 import net.cdahmedeh.poetwrite.pronunciation.Syllables;
 import net.cdahmedeh.poetwrite.search.RhymeSearch;
@@ -37,9 +39,14 @@ import net.cdahmedeh.poetwrite.search.WordFinder;
 import net.cdahmedeh.poetwrite.search.WordFinder.Alliterating;
 import net.cdahmedeh.poetwrite.search.WordFinder.Found;
 import net.cdahmedeh.poetwrite.search.WordFinder.Kind;
+import net.cdahmedeh.poetwrite.spelling.SpellChecker.Correction;
 import net.cdahmedeh.poetwrite.ui.WizardFlow.Choice;
 
-import javax.swing.text.BadLocationException;
+import net.cdahmedeh.poetwrite.ai.PoemShape;
+import net.cdahmedeh.poetwrite.search.WordPlay;
+
+import java.awt.Toolkit;
+import java.awt.datatransfer.DataFlavor;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -50,8 +57,11 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * The autocomplete's queries:
+ * The autocomplete's queries, and below a line, generative writing
+ * ({@link Generating}):
  * <pre>
+ *   spelling ─ corrections            (only on a misspelled word)
+ *
  *   rhyme with ─┬─ previous line ─────────────┬─┬─ means ──────────┬─ [word...] ─ results
  *               ├─ next line ─────────────────┤ ├─ opposite of ────┤
  *               ├─ a specific line ─ [line...] ┤ ├─ a kind of ──────┤
@@ -65,6 +75,11 @@ import java.util.function.Function;
  *
  *   start like ─ [word...] ─ means ─ [word...] ─ results
  * </pre>
+ * <b>Spelling:</b> when the caret is on or just after a misspelled word,
+ * the first pane starts with "spelling", already selected, and its
+ * corrections ({@link net.cdahmedeh.poetwrite.spelling.SpellChecker#suggest}).
+ * Choosing one replaces the word.
+ *
  * <b>Rhyme with:</b> "previous line" and "next line" are the nearest lines
  * with words above and below the caret; "a specific line" lists them all, to
  * filter by number or text. "Matching pattern" rhymes with every line of one
@@ -94,12 +109,18 @@ final class WordWizard implements WizardFlow {
     private static final int MAX_RESULTS = 40;
     private static final int MAX_SENSES_SHOWN = 3;
     private static final int MAX_SAMPLE = 12;
+    private static final int MAX_CORRECTIONS = 12;
+    private static final int MAX_CORRECTIONS_PREVIEWED = 5;
 
     // Icons for the options in each pane. Rows that are the poem's own lines
     // and words, and results, have none.
+    private static final String SPELLING_ICON = "icons/spelling.svg";
     private static final String RHYME_ICON = "icons/rhyme.svg";
     private static final String FIND_ICON = "icons/find.svg";
     private static final String START_ICON = "icons/start-like.svg";
+    private static final String RHYTHM_ICON = "icons/rhythm.svg";
+    // How much of the selection or the clipboard a text operation previews.
+    private static final int TEXT_OP_PREVIEW = 160;
     private static final String PREVIOUS_LINE_ICON = "icons/previous-line.svg";
     private static final String NEXT_LINE_ICON = "icons/next-line.svg";
     private static final String SPECIFIC_LINE_ICON = "icons/specific-line.svg";
@@ -107,7 +128,48 @@ final class WordWizard implements WizardFlow {
     private static final String MEANS_ICON = "icons/means.svg";
     private static final String ANY_WORD_ICON = "icons/any-word.svg";
 
-    private enum Step { RHYME, PATTERN, LINE, MEANS, ANY, FIND, START }
+    private enum Step { RHYME, PATTERN, LINE, MEANS, ANY, START, RHYTHM, GENERATE, AI }
+
+    /**
+     * The word tools with a row of their own in the first pane: each finds
+     * words for a word in a few of the word finder's ways. ("find words
+     * for" offers all of them.)
+     */
+    private enum Tool {
+        SAME(Strings.WIZARD_SAME, "icons/same-meaning.svg", Strings.ABOUT_SAME, Kind.SAME_MEANING, Kind.SHORTER, Kind.LONGER),
+        SOUND(Strings.WIZARD_SOUND, "icons/sounds-like.svg", Strings.ABOUT_SOUND,
+                Kind.SOUNDS_THE_SAME, Kind.SOUNDS_LIKE, Kind.SAME_VOWEL, Kind.SAME_CONSONANTS),
+        FORMS(Strings.WIZARD_FORMS, "icons/forms.svg", Strings.ABOUT_FORMS, Kind.FORMS),
+        PLAY(Strings.WIZARD_PLAY, "icons/play.svg", Strings.ABOUT_PLAY, Kind.ANAGRAMS, Kind.HIDDEN),
+        FIND(Strings.WIZARD_FIND, "icons/find.svg", Strings.ABOUT_FIND, Kind.values());
+
+        final String label, icon, about;
+        final List<Kind> kinds;
+
+        Tool(String label, String icon, String about, Kind... kinds) {
+            this.label = label;
+            this.icon = icon;
+            this.about = about;
+            this.kinds = List.of(kinds);
+        }
+    }
+
+    /** The text operations a right-click offers first. */
+    private enum TextOp {
+        CUT(Strings.EDIT_CUT, "icons/cut.svg"), COPY(Strings.EDIT_COPY, "icons/copy.svg"),
+        PASTE(Strings.EDIT_PASTE, "icons/paste.svg"), SELECT_ALL(Strings.EDIT_SELECT_ALL, "icons/select-all.svg"),
+        UNDO(Strings.EDIT_UNDO, "icons/undo.svg"), REDO(Strings.EDIT_REDO, "icons/redo.svg");
+
+        final String label, icon;
+
+        TextOp(String label, String icon) {
+            this.label = label;
+            this.icon = icon;
+        }
+    }
+
+    /** A stress shape to find words for: "x/", or "??" for any two syllables. */
+    private record Shape(String marks) {}
 
     /** A rhyme search by a dictionary link: opposite of, a kind of... */
     private record RhymeLink(Link link) {}
@@ -115,8 +177,8 @@ final class WordWizard implements WizardFlow {
     /** What to rhyme with: one line's last word, or every line in a pattern. */
     private record Targets(List<Target> targets, List<LineAnalysis> lines) {}
 
-    /** The word to find words for. */
-    private record FindWord(String word) {}
+    /** The word to find words for, and the ways to look. */
+    private record FindWord(String word, List<Kind> kinds) {}
 
     /** One way of finding words for a word, with what it found. */
     private record FindKind(String word, Kind kind, List<Found> found) {}
@@ -124,49 +186,143 @@ final class WordWizard implements WizardFlow {
     /** The word whose first sound to alliterate with. */
     private record SoundOf(String word) {}
 
+    /**
+     * A word of the poem at the caret, where it is in the document.
+     *
+     * @param startsLine whether it's the first word of its line
+     */
+    private record CaretWord(String text, int start, int end, boolean startsLine) {}
+
+    /** The misspelled word at the caret, with what it might have meant. */
+    private record Spelling(CaretWord word, List<Correction> corrections) {}
+
+    /** A correction chosen for the misspelled word. */
+    private record Fix(CaretWord word, Correction correction) {}
+
     private final EditorArea editor;
     private final PoemAnalysis analysis;
     private final Worker worker;
     private final Runnable close;
+    private final CaretWord caretWord;
+    private final Generating generating;
+    private final Assisting assisting;
+    // Opened with a right-click: cut, copy and paste come first.
+    private final boolean editing;
 
     /**
      * @param analysis the latest analysis, for lines and patterns
      * @param close    closes the wizard's window
      */
-    WordWizard(EditorArea editor, PoemAnalysis analysis, Worker worker, Runnable close) {
+    /** @param editing opened with a right-click: offer cut, copy, paste... first */
+    WordWizard(EditorArea editor, PoemAnalysis analysis, Worker worker, AiService ai, Runnable close, boolean editing) {
+        this.editing = editing;
         this.editor = editor;
         this.analysis = analysis;
         this.worker = worker;
         this.close = close;
+        this.caretWord = caretWord(editor);
+        this.generating = new Generating(editor, analysis, worker);
+        this.assisting = new Assisting(editor, analysis, worker, ai, close);
+    }
+
+    /** The choices after "generative writing", or null if it wasn't chosen. */
+    private static List<Choice> afterGenerate(List<Choice> chain) {
+        return after(chain, Step.GENERATE);
+    }
+
+    /** The choices after "artificial intelligence", or null if it wasn't chosen. */
+    private static List<Choice> afterAi(List<Choice> chain) {
+        return after(chain, Step.AI);
+    }
+
+    private static List<Choice> after(List<Choice> chain, Step step) {
+        for (int i = 0; i < chain.size(); i++) {
+            if (chain.get(i).value() == step) return chain.subList(i + 1, chain.size());
+        }
+        return null;
+    }
+
+    @Override
+    public boolean wide(List<Choice> chain) {
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) return assisting.wide(ai);
+        List<Choice> after = afterGenerate(chain);
+        return after != null && generating.wide(after);
+    }
+
+    @Override
+    public boolean writing(List<Choice> chain) {
+        List<Choice> ai = afterAi(chain);
+        return ai != null && assisting.searches(ai);
+    }
+
+    @Override
+    public void paneClosed() {
+        assisting.paneClosed();
+    }
+
+    @Override
+    public void highlighted(List<Choice> chain) {
+        List<Choice> ai = afterAi(chain);
+        assisting.highlighted(ai == null ? List.of() : ai);
     }
 
     @Override
     public boolean hasNext(List<Choice> chain) {
-        return chain.isEmpty() || chosenWord(last(chain)) == null;
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) return assisting.hasNext(ai);
+        List<Choice> after = afterGenerate(chain);
+        if (after != null) return generating.hasNext(after);
+        return chain.isEmpty() || (chosenWord(last(chain)) == null && !(last(chain) instanceof TextOp));
     }
 
     @Override
     public boolean searches(List<Choice> chain) {
         if (chain.isEmpty()) return false;
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) return assisting.searches(ai);
+        List<Choice> after = afterGenerate(chain);
+        if (after != null) return generating.searches(after);
         Object last = last(chain);
         return last == Step.MEANS || last instanceof RhymeLink || last == Step.LINE
-                || last == Step.FIND || last == Step.START;
+                || last instanceof Tool || last == Step.START || last instanceof Shape;
+    }
+
+    @Override
+    public String placeholder(List<Choice> chain) {
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) return assisting.placeholder(ai);
+        List<Choice> after = afterGenerate(chain);
+        if (after != null) return generating.placeholder(after);
+        Object last = last(chain);
+        if (last == Step.MEANS) return Strings.HINT_MEANS;
+        if (last instanceof RhymeLink) return Strings.HINT_LINKED;
+        if (last == Step.LINE) return Strings.HINT_LINE;
+        if (last instanceof Tool) return Strings.HINT_FIND;
+        if (last instanceof Shape) return Strings.HINT_MEANS;
+        if (last == Step.START) return Strings.HINT_START;
+        return Strings.WIZARD_PLACEHOLDER;
     }
 
     @Override
     public void rows(List<Choice> chain, String typed, Consumer<List<Choice>> deliver) {
         if (chain.isEmpty()) {
-            deliver.accept(List.of(
-                    Choice.of(Strings.WIZARD_RHYME_WITH, Step.RHYME).withIcon(RHYME_ICON)
-                            .withPreview(Popups.preview().heading(Strings.WIZARD_RHYME_WITH).paragraph(Strings.ABOUT_RHYME).fragment()),
-                    Choice.of(Strings.WIZARD_FIND, Step.FIND).withIcon(FIND_ICON)
-                            .withPreview(Popups.preview().heading(Strings.WIZARD_FIND).paragraph(Strings.ABOUT_FIND).fragment()),
-                    Choice.of(Strings.WIZARD_START_LIKE, Step.START).withIcon(START_ICON)
-                            .withPreview(Popups.preview().heading(Strings.WIZARD_START_LIKE).paragraph(Strings.ABOUT_START).fragment())));
+            firstRows(deliver);
+            return;
+        }
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) {
+            assisting.rows(ai, typed, deliver);
+            return;
+        }
+        List<Choice> after = afterGenerate(chain);
+        if (after != null) {
+            generating.rows(after, typed, deliver);
             return;
         }
         Object last = last(chain);
-        if (last == Step.RHYME) deliver.accept(targetRows());
+        if (last instanceof Spelling spelling) correctionRows(spelling, deliver);
+        else if (last == Step.RHYME) deliver.accept(targetRows());
         else if (last == Step.PATTERN) deliver.accept(patternRows());
         else if (last == Step.LINE) deliver.accept(lineRows(typed));
         else if (last instanceof Targets) deliver.accept(relationshipRows());
@@ -176,18 +332,229 @@ final class WordWizard implements WizardFlow {
         else if (last instanceof String meaning && soundOf(chain) != null) alliterating(soundOf(chain), meaning, deliver);
         else if (last instanceof String word && rhymeLink(chain) != null) linkedResults(targetsOf(chain), word, rhymeLink(chain), deliver);
         else if (last instanceof String meaning) results(targetsOf(chain), meaning, deliver);
-        else if (last == Step.FIND) wordChoices(typed, FindWord::new, deliver);
-        else if (last instanceof FindWord word) kindRows(word.word(), deliver);
+        else if (last instanceof Tool tool) wordChoices(typed, w -> new FindWord(w, tool.kinds), deliver);
+        else if (last instanceof FindWord word && word.kinds().size() == 1) oneKindRows(word.word(), word.kinds().get(0), deliver);
+        else if (last instanceof FindWord word) kindRows(word.word(), word.kinds(), deliver);
+        else if (last == Step.RHYTHM) deliver.accept(shapeRows());
+        else if (last instanceof Shape shape) shapeResults(shape, typed, deliver);
         else if (last instanceof FindKind kind) foundRows(kind, deliver);
         else if (last == Step.START) wordChoices(typed, SoundOf::new, deliver);
         else deliver.accept(List.of());
     }
 
+    /**
+     * The first pane: rhyme with, find words for, start like. On a
+     * misspelled word, "spelling" comes first, so it's the one selected.
+     * Whether the word is misspelled is checked now, on the worker, rather
+     * than taken from the analysis, which may be a keystroke behind.
+     */
+    private void firstRows(Consumer<List<Choice>> deliver) {
+        if (caretWord == null) {
+            deliver.accept(queryRows(List.of()));
+            return;
+        }
+        worker.run(tools -> {
+            List<Choice> spelling = new ArrayList<>();
+            if (tools.spelling() != null && !tools.spelling().isCorrectInPoem(caretWord.text(), caretWord.startsLine(),
+                    tools.pronouncer(), tools.lexicon())) {
+                List<Correction> corrections = tools.spelling().suggest(caretWord.text(), MAX_CORRECTIONS,
+                        tools.lexicon(), tools.pronouncer());
+                spelling.add(Choice.of(Strings.WIZARD_SPELLING, new Spelling(caretWord, corrections)).withIcon(SPELLING_ICON)
+                        .withPreview(spellingPreview(caretWord.text(), corrections)));
+            }
+            return spelling;
+        }, spelling -> deliver.accept(queryRows(spelling)));
+    }
+
+    private static String spellingPreview(String word, List<Correction> corrections) {
+        Popups popup = Popups.preview().heading(Strings.WIZARD_SPELLING)
+                .paragraph(Popups.coloured(Popups.escape(Strings.ABOUT_SPELLING.formatted(word)), Theme.SPELLING_TEXT));
+        if (!corrections.isEmpty()) {
+            StringBuilder list = new StringBuilder();
+            for (int i = 0; i < Math.min(MAX_CORRECTIONS_PREVIEWED, corrections.size()); i++) {
+                if (i > 0) list.append(", ");
+                list.append(Popups.escape(corrections.get(i).word()));
+            }
+            if (corrections.size() > MAX_CORRECTIONS_PREVIEWED) list.append("...");
+            popup.wrapped(Strings.PREVIEW_SUGGESTIONS, list.toString());
+        }
+        return popup.fragment();
+    }
+
+    /** The corrections for a misspelled word, each previewed like any word to pick. */
+    private void correctionRows(Spelling spelling, Consumer<List<Choice>> deliver) {
+        if (spelling.corrections().isEmpty()) {
+            deliver.accept(List.of(Choice.status(Strings.WIZARD_NO_SUGGESTIONS)));
+            return;
+        }
+        worker.run(tools -> {
+            List<Choice> rows = new ArrayList<>();
+            for (Correction correction : spelling.corrections()) {
+                String replaces = Popups.escape(spelling.word().text())
+                        + (correction.soundsSame() ? " &nbsp;\u00B7&nbsp; " + Strings.PREVIEW_SOUNDS_THE_SAME : "");
+                rows.add(Choice.of(correction.word(), new Fix(spelling.word(), correction))
+                        .withPreview(wordPreview(correction.word(), tools, replaces)));
+            }
+            return rows;
+        }, deliver);
+    }
+
+    /** The word of the poem the caret is in or just after, or null. */
+    private static CaretWord caretWord(EditorArea editor) {
+        int line = editor.getCaretLineNumber();
+        int lineStart = editor.getDocument().getDefaultRootElement().getElement(line).getStartOffset();
+        int column = editor.getCaretPosition() - lineStart;
+        Poem poem = PoemParser.parse(editor.lineText(line));
+        if (poem.lines().isEmpty()) return null;
+        List<Poem.Word> words = poem.lines().get(0).words();
+        for (int i = 0; i < words.size(); i++) {
+            Poem.Word word = words.get(i);
+            if (column >= word.start() && column <= word.end()) {
+                return new CaretWord(word.text(), lineStart + word.start(), lineStart + word.end(), i == 0);
+            }
+        }
+        return null;
+    }
+
+    /** Rhyme with, find words for, start like. */
+    /**
+     * The first pane: spelling, if the caret's word is misspelled; for a
+     * right-click, cut, copy and paste; the word tools; then generative
+     * writing and the AI.
+     */
+    private List<Choice> queryRows(List<Choice> spelling) {
+        List<Choice> rows = new ArrayList<>(spelling);
+        if (editing) {
+            List<Choice> ops = textOpRows();
+            rows.addAll(ops);
+            if (!ops.isEmpty()) rows.add(Choice.separator());
+        }
+        rows.add(Choice.of(Strings.WIZARD_RHYME_WITH, Step.RHYME).withIcon(RHYME_ICON)
+                .withPreview(about(Strings.WIZARD_RHYME_WITH, Strings.ABOUT_RHYME)));
+        rows.add(tool(Tool.SAME));
+        rows.add(tool(Tool.SOUND));
+        rows.add(Choice.of(Strings.WIZARD_START_LIKE, Step.START).withIcon(START_ICON)
+                .withPreview(about(Strings.WIZARD_START_LIKE, Strings.ABOUT_START)));
+        rows.add(Choice.of(Strings.WIZARD_RHYTHM, Step.RHYTHM).withIcon(RHYTHM_ICON)
+                .withPreview(about(Strings.WIZARD_RHYTHM, Strings.ABOUT_RHYTHM)));
+        rows.add(tool(Tool.FORMS));
+        rows.add(tool(Tool.PLAY));
+        rows.add(tool(Tool.FIND));
+        rows.add(Choice.separator());
+        rows.add(Generating.entry(Step.GENERATE));
+        rows.add(Assisting.entry(Step.AI, assisting.status()));
+        return rows;
+    }
+
+    private static Choice tool(Tool tool) {
+        return Choice.of(tool.label, tool).withIcon(tool.icon).withPreview(about(tool.label, tool.about));
+    }
+
+    // -------------------------------------------------------------------------
+    // Cut, copy, paste: for a right-click
+
+    /** The text operations that can be done now: cut and copy only with a selection, and so on. */
+    private List<Choice> textOpRows() {
+        List<Choice> rows = new ArrayList<>();
+        String selected = editor.getSelectedText();
+        boolean selection = selected != null && !selected.isEmpty();
+        String clipboard = clipboardText();
+        if (selection) {
+            rows.add(textOp(TextOp.CUT, Strings.EDIT_CUT_ABOUT, selected));
+            rows.add(textOp(TextOp.COPY, Strings.EDIT_COPY_ABOUT, selected));
+        }
+        if (clipboard != null && !clipboard.isEmpty()) rows.add(textOp(TextOp.PASTE, Strings.EDIT_PASTE_ABOUT, clipboard));
+        rows.add(textOp(TextOp.SELECT_ALL, Strings.EDIT_SELECT_ALL_ABOUT, null));
+        if (editor.canUndo()) rows.add(textOp(TextOp.UNDO, Strings.EDIT_UNDO_ABOUT, null));
+        if (editor.canRedo()) rows.add(textOp(TextOp.REDO, Strings.EDIT_REDO_ABOUT, null));
+        return rows;
+    }
+
+    private static Choice textOp(TextOp op, String about, String text) {
+        Popups preview = Popups.preview().heading(op.label).paragraph(Popups.escape(about));
+        if (text != null) {
+            String shown = text.length() > TEXT_OP_PREVIEW ? text.substring(0, TEXT_OP_PREVIEW) + "…" : text;
+            preview.paragraph(Popups.grey(Popups.escape(shown).replace("\n", "<br>")));
+        }
+        return Choice.of(op.label, op).withIcon(op.icon).withPreview(preview.fragment());
+    }
+
+    private static String clipboardText() {
+        try {
+            Object data = Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor);
+            return data instanceof String s ? s : null;
+        } catch (Exception e) {
+            return null;     // nothing, or not text, or the clipboard is busy
+        }
+    }
+
+    private void doTextOp(TextOp op) {
+        switch (op) {
+            case CUT -> editor.cut();
+            case COPY -> editor.copy();
+            case SELECT_ALL -> editor.selectAll();
+            case UNDO -> editor.undoLastAction();
+            case REDO -> editor.redoLastAction();
+            case PASTE -> { }     // made by the wizard, as an edit, like any other
+        }
+    }
+
+    @Override
+    public Edit edit(List<Choice> chain) {
+        if (chain.isEmpty()) return null;
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) return assisting.edit(ai);
+        List<Choice> after = afterGenerate(chain);
+        if (after != null) return generating.edit(after);
+        Object last = last(chain);
+        if (last instanceof Fix fix) {
+            return Insert.replace(editor, fix.word().start(), fix.word().end(), fix.word().text(), fix.correction().word());
+        }
+        if (last == TextOp.PASTE) {
+            String text = clipboardText();
+            return text == null ? null : Insert.replace(editor, editor.getSelectionStart(), editor.getSelectionEnd(), null, text);
+        }
+        String word = chosenWord(last);
+        if (word == null) return null;
+        // A word found for the caret's own word takes its place; any other is typed at the caret.
+        FindWord from = findWord(chain);
+        if (from != null && caretWord != null && from.word().equalsIgnoreCase(caretWord.text())) {
+            return Insert.replace(editor, caretWord.start(), caretWord.end(), caretWord.text(), sameCase(word, caretWord.text()));
+        }
+        return Insert.atCaret(editor, word);
+    }
+
+    private static FindWord findWord(List<Choice> chain) {
+        for (Choice c : chain) if (c.value() instanceof FindWord f) return f;
+        return null;
+    }
+
+    /** A word written like another: capitalised if it was. */
+    private static String sameCase(String word, String like) {
+        if (!like.isEmpty() && Character.isUpperCase(like.charAt(0)) && !word.isEmpty()) {
+            return Character.toUpperCase(word.charAt(0)) + word.substring(1);
+        }
+        return word;
+    }
+
+    @Override
+    public String hint(List<Choice> chain) {
+        List<Choice> ai = afterAi(chain);
+        return ai != null ? assisting.hint(ai) : null;
+    }
+
     @Override
     public void finish(List<Choice> chain) {
-        String word = chosenWord(last(chain));
-        if (word != null) insert(word);
+        // The wizard has made the edit, if the choice had one.
         close.run();
+        List<Choice> ai = afterAi(chain);
+        if (ai != null) assisting.finish(ai);
+        else if (last(chain) instanceof TextOp op) doTextOp(op);
+    }
+
+    @Override
+    public void closed() {
+        assisting.closed();
     }
 
     /** The word a final choice types, or null if the choice isn't final. */
@@ -195,6 +562,7 @@ final class WordWizard implements WizardFlow {
         if (value instanceof Suggestion suggestion) return suggestion.word();
         if (value instanceof Found found) return found.word();
         if (value instanceof Alliterating alliterating) return alliterating.word();
+        if (value instanceof Fix fix) return fix.correction().word();
         return null;
     }
 
@@ -204,6 +572,7 @@ final class WordWizard implements WizardFlow {
 
     @Override
     public void cancel() {
+        assisting.stop();
         close.run();
     }
 
@@ -277,7 +646,10 @@ final class WordWizard implements WizardFlow {
     private static String kindIcon(Kind kind) {
         return switch (kind) {
             case SOUNDS_THE_SAME -> "icons/sounds-same.svg";
-            case SOUNDS_LIKE -> "icons/sounds-like.svg";
+            case SOUNDS_LIKE, SAME_VOWEL, SAME_CONSONANTS -> "icons/sounds-like.svg";
+            case SHORTER, LONGER -> "icons/same-meaning.svg";
+            case FORMS -> "icons/forms.svg";
+            case ANAGRAMS, HIDDEN -> "icons/play.svg";
             default -> linkIcon(kind.link);
         };
     }
@@ -542,6 +914,8 @@ final class WordWizard implements WizardFlow {
         String text = typed.strip().toLowerCase();
         Set<String> words = new LinkedHashSet<>();
         if (text.isEmpty()) {
+            // The caret's word first: most often, it's the one meant.
+            if (caretWord != null) words.add(caretWord.text().toLowerCase().replace('\u2019', '\''));
             int caretLine = editor.getCaretLineNumber();
             for (LineAnalysis line : new LineAnalysis[] {analysis.find(caretLine, editor.lineText(caretLine)),
                     nearestLine(caretLine, -1)}) {
@@ -570,7 +944,16 @@ final class WordWizard implements WizardFlow {
      * words related through them, then how it sounds. Runs on the worker.
      */
     private static String wordPreview(String word, Worker.Tools tools) {
+        return wordPreview(word, tools, null);
+    }
+
+    /**
+     * @param replaces for a spelling correction, the misspelled word it
+     *                 replaces (HTML), shown first; or null
+     */
+    private static String wordPreview(String word, Worker.Tools tools, String replaces) {
         Popups popup = Popups.preview().heading(word);
+        if (replaces != null) popup.row(Strings.PREVIEW_REPLACES, replaces).section();
         List<Sense> all = tools.lexicon() == null ? List.of() : tools.lexicon().senses(word);
         List<Sense> senses = all.subList(0, Math.min(MAX_SENSES_SHOWN, all.size()));
         StringBuilder text = new StringBuilder();
@@ -619,13 +1002,13 @@ final class WordWizard implements WizardFlow {
     }
 
     /** One row per way of finding words that finds any, with how many. */
-    private void kindRows(String word, Consumer<List<Choice>> deliver) {
+    private void kindRows(String word, List<Kind> kinds, Consumer<List<Choice>> deliver) {
         worker.run(tools -> {
             if (tools.lexicon() == null || tools.pronouncer() == null) {
                 return List.of(Choice.status(Strings.WIZARD_NO_DICTIONARY));
             }
             List<Choice> rows = new ArrayList<>();
-            for (Kind kind : Kind.values()) {
+            for (Kind kind : kinds) {
                 List<Found> found = WordFinder.find(word, kind, tools.lexicon(), tools.pronouncer(), MAX_RESULTS);
                 if (found.isEmpty()) continue;
                 StringBuilder sample = new StringBuilder();
@@ -644,23 +1027,120 @@ final class WordWizard implements WizardFlow {
         }, deliver);
     }
 
-    private void foundRows(FindKind kind, Consumer<List<Choice>> deliver) {
+    /** A tool with one way of finding words goes straight to what it finds. */
+    private void oneKindRows(String word, Kind kind, Consumer<List<Choice>> deliver) {
         worker.run(tools -> {
+            if (tools.lexicon() == null || tools.pronouncer() == null) return List.of(Choice.status(Strings.WIZARD_NO_DICTIONARY));
+            List<Found> found = WordFinder.find(word, kind, tools.lexicon(), tools.pronouncer(), MAX_RESULTS);
+            if (found.isEmpty()) return List.of(Choice.status(Strings.WIZARD_NO_WORDS));
+            return foundChoices(new FindKind(word, kind, found), tools);
+        }, deliver);
+    }
+
+    // -------------------------------------------------------------------------
+    // Fit the rhythm
+
+    // Stress shapes to offer, with a word that has each.
+    private static final String[][] SHAPES = {
+            {"/", "moon"}, {"x/", "away"}, {"/x", "garden"}, {"x/x", "tomorrow"}, {"/xx", "beautiful"},
+            {"xx/", "disappear"}, {"/x/", "afternoon"}, {"x/x/", "remembering"}};
+
+    /** The stress shapes: first the one that would finish the caret's line, if it can tell. */
+    private List<Choice> shapeRows() {
+        List<Choice> rows = new ArrayList<>();
+        String fill = lineFill();
+        if (fill != null) {
+            rows.add(Choice.of(Strings.RHYTHM_FILL.formatted(spaced(fill)), new Shape(fill))
+                    .withDetail(fill.length() == 1 ? "1" : String.valueOf(fill.length()))
+                    .withPreview(Popups.preview().heading(Strings.RHYTHM_FILL_HEADING)
+                            .paragraph(Popups.escape(Strings.RHYTHM_FILL_ABOUT.formatted(fill.length(), spaced(fill)))).fragment()));
+            rows.add(Choice.separator());
+        }
+        for (String[] shape : SHAPES) {
+            rows.add(Choice.of(spaced(shape[0]), new Shape(shape[0])).withDetail(shape[1])
+                    .withPreview(Popups.preview().heading(spaced(shape[0]))
+                            .paragraph(Popups.escape(Strings.RHYTHM_SHAPE_ABOUT.formatted(shape[0].length(),
+                                    shape[0].length() == 1 ? "" : "s", shape[1])))
+                            .paragraph(Popups.grey(Popups.escape(Strings.RHYTHM_MARKS))).fragment()));
+        }
+        return rows;
+    }
+
+    /**
+     * The stresses that would finish the caret's line: as many syllables as
+     * the poem's pattern wants there, stressed as its meter goes on. Null if
+     * the line is long enough already or the poem has no pattern to go by.
+     */
+    private String lineFill() {
+        int caretLine = editor.getCaretLineNumber();
+        LineAnalysis line = analysis.find(caretLine, editor.lineText(caretLine));
+        PoemShape shape = PoemShape.of(analysis);
+        if (shape.isEmpty()) return null;
+        int at = -1, k = 0;
+        for (int s = 0; s < shape.stanzas().size(); s++) {
+            List<PoemShape.Line> lines = shape.stanzas().get(s).lines();
+            for (int i = 0; i < lines.size(); i++) {
+                if (lines.get(i).index() == caretLine) { at = s; k = i; }
+            }
+            if (at < 0 && !lines.isEmpty() && lines.get(lines.size() - 1).index() < caretLine) { at = s; k = lines.size(); }
+        }
+        if (at < 0) return null;
+        PoemShape.Expect expect = shape.nextLine(at, k);
+        int have = line == null ? 0 : line.syllables();
+        int need = expect.syllables() - have;
+        if (expect.syllables() <= 0 || need < 1 || need > 4) return null;
+        String foot = foot(expect.meter() != null ? expect.meter() : shape.meter());
+        StringBuilder marks = new StringBuilder();
+        for (int i = 0; i < need; i++) marks.append(foot == null ? '?' : foot.charAt((have + i) % foot.length()));
+        return marks.toString();
+    }
+
+    private static String foot(String meter) {
+        if (meter == null) return null;
+        if (meter.contains("iamb")) return "x/";
+        if (meter.contains("troch")) return "/x";
+        if (meter.contains("anap")) return "xx/";
+        if (meter.contains("dactyl")) return "/xx";
+        return null;
+    }
+
+    private static String spaced(String marks) {
+        return String.join(" ", marks.split("")).replace("?", "\u00B7");
+    }
+
+    private void shapeResults(Shape shape, String typed, Consumer<List<Choice>> deliver) {
+        worker.run(tools -> {
+            if (tools.lexicon() == null || tools.pronouncer() == null) return List.of(Choice.status(Strings.WIZARD_NO_DICTIONARY));
+            List<Found> found = WordPlay.withShape(shape.marks(), typed, tools.lexicon(), tools.pronouncer(), MAX_RESULTS);
+            if (found.isEmpty()) return List.of(Choice.status(Strings.WIZARD_NO_WORDS));
             List<Choice> rows = new ArrayList<>();
-            for (Found found : kind.found()) {
-                Popups popup = Popups.preview().heading(found.word(),
-                        found.sense() == null ? null : found.sense().partOfSpeech().label);
-                popup.wrapped(Strings.PREVIEW_LINK, Popups.escape(kindLink(kind.kind()).formatted(kind.word()))
-                        + (found.from() == null ? "" : "<br>" + Popups.grey(Popups.escape(found.from().definition()))));
-                if (found.sense() != null) popup.wrapped(Strings.PREVIEW_MEANING, Popups.escape(found.sense().definition()));
-                addRelatedAndSound(popup, found.word(), found.phonemes(),
-                        found.sense() == null ? List.of() : List.of(found.sense()), tools);
-                rows.add(Choice.of(found.word(), found)
-                        .withDetail(WordFinder.stressShape(found.phonemes()))
-                        .withPreview(popup.fragment()));
+            for (Found f : found) {
+                rows.add(Choice.of(f.word(), f).withDetail(WordFinder.stressShape(f.phonemes()))
+                        .withPreview(wordPreview(f.word(), tools)));
             }
             return rows;
         }, deliver);
+    }
+
+    private void foundRows(FindKind kind, Consumer<List<Choice>> deliver) {
+        worker.run(tools -> foundChoices(kind, tools), deliver);
+    }
+
+    private static List<Choice> foundChoices(FindKind kind, Worker.Tools tools) {
+        List<Choice> rows = new ArrayList<>();
+        for (Found found : kind.found()) {
+            Popups popup = Popups.preview().heading(found.word(),
+                    found.sense() == null ? null : found.sense().partOfSpeech().label);
+            popup.wrapped(Strings.PREVIEW_LINK, Popups.escape(kindLink(kind.kind()).formatted(kind.word()))
+                    + (found.from() == null ? "" : "<br>" + Popups.grey(Popups.escape(found.from().definition()))));
+            if (found.sense() != null) popup.wrapped(Strings.PREVIEW_MEANING, Popups.escape(found.sense().definition()));
+            addRelatedAndSound(popup, found.word(), found.phonemes(),
+                    found.sense() == null ? List.of() : List.of(found.sense()), tools);
+            rows.add(Choice.of(found.word(), found)
+                    .withDetail(WordFinder.stressShape(found.phonemes()))
+                    .withPreview(popup.fragment()));
+        }
+        return rows;
     }
 
     private void alliterating(String soundOf, String meaning, Consumer<List<Choice>> deliver) {
@@ -688,6 +1168,13 @@ final class WordWizard implements WizardFlow {
     private static String kindLabel(Kind kind) {
         return switch (kind) {
             case SAME_MEANING -> Strings.KIND_SAME_MEANING;
+            case SHORTER -> Strings.KIND_SHORTER;
+            case LONGER -> Strings.KIND_LONGER;
+            case SAME_VOWEL -> Strings.KIND_SAME_VOWEL;
+            case SAME_CONSONANTS -> Strings.KIND_SAME_CONSONANTS;
+            case FORMS -> Strings.KIND_FORMS;
+            case ANAGRAMS -> Strings.KIND_ANAGRAMS;
+            case HIDDEN -> Strings.KIND_HIDDEN;
             case OPPOSITE -> Strings.KIND_OPPOSITE;
             case BROADER -> Strings.KIND_BROADER;
             case NARROWER -> Strings.KIND_NARROWER;
@@ -702,6 +1189,13 @@ final class WordWizard implements WizardFlow {
     private static String kindLink(Kind kind) {
         return switch (kind) {
             case SAME_MEANING -> Strings.LINK_SYNONYM;
+            case SHORTER -> Strings.LINK_SHORTER;
+            case LONGER -> Strings.LINK_LONGER;
+            case SAME_VOWEL -> Strings.LINK_SAME_VOWEL;
+            case SAME_CONSONANTS -> Strings.LINK_SAME_CONSONANTS;
+            case FORMS -> Strings.LINK_FORMS;
+            case ANAGRAMS -> Strings.LINK_ANAGRAMS;
+            case HIDDEN -> Strings.LINK_HIDDEN;
             case OPPOSITE -> Strings.LINK_OPPOSITE;
             case BROADER -> Strings.LINK_BROADER;
             case NARROWER -> Strings.LINK_NARROWER;
@@ -752,19 +1246,5 @@ final class WordWizard implements WizardFlow {
 
     private String letter(String letter) {
         return Popups.coloured(letter, Theme.rhymeColour(letter));
-    }
-
-    /** Types the word at the caret, with a space before it if it would touch a word. */
-    private void insert(String word) {
-        int caret = editor.getCaretPosition();
-        String text = word;
-        try {
-            if (caret > 0 && Character.isLetterOrDigit(editor.getDocument().getText(caret - 1, 1).charAt(0))) {
-                text = " " + word;
-            }
-        } catch (BadLocationException e) {
-            // Insert as is.
-        }
-        editor.replaceSelection(text);
     }
 }

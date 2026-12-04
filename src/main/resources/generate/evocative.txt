@@ -1,0 +1,113 @@
+# Evocative words: the default vocabulary of PoetWrite's generators.
+#
+# A hand-picked register, not a topic: concrete things you can see, hear
+# and hold (moon, salt, lantern), elemental verbs (burn, kneel, carry) and
+# sensory adjectives (pale, hollow, bitter). Drawn at random, they make
+# lines that read like poems rather than like an insurance form, which is
+# what a dictionary's whole vocabulary gives ("the invasive voucher").
+#
+# Each "@" line sets the parts of speech for the words after it:
+# n noun, v verb, a adjective, r adverb. Write the plain form; plurals and
+# verb forms are made from it.
+
+# ---- Nouns: sky and weather
+@n
+moon star sky cloud storm thunder lightning wind breeze gale weather mist fog haze frost dew hail
+dawn dusk twilight evening morning midnight noon night day sunrise sunset horizon heaven heavens
+comet planet galaxy universe constellation eclipse orbit sunlight moonlight starlight shadow shade
+
+# ---- Nouns: water and earth
+@n
+sea ocean river stream creek brook lake pond pool tide wave shore coast beach sand harbor bay island
+rain flood well spring fountain waterfall current depth surface reef
+mountain hill valley canyon cliff cave field meadow prairie desert forest wood woods orchard garden
+grove marsh swamp bog moor plain path road trail bridge gate fence wall ditch ridge peak slope
+stone rock pebble boulder dust ash ember coal soil clay mud earth gravel salt iron copper silver gold
+glass crystal diamond pearl amber marble granite rust smoke flame fire spark blaze cinder
+
+# ---- Nouns: living things
+@n
+tree oak willow pine birch maple cedar elm root branch bough twig leaf bark thorn seed blossom petal
+flower rose lily violet poppy daisy tulip orchid ivy moss fern weed grass reed wheat barley vine fruit
+apple pear plum cherry peach lemon orange fig grape berry
+bird sparrow crow raven hawk eagle owl dove swallow wren finch heron gull swan goose wing feather nest
+egg wolf fox deer horse mare stallion hound dog cat lion tiger bear hare rabbit mouse rat snake serpent
+fish whale shark eel moth butterfly bee wasp spider beetle ant cricket fly snail worm lamb sheep goat
+bull cow calf ox mule pig
+
+# ---- Nouns: the body
+@n
+heart blood bone skin hand finger fist palm wrist arm shoulder throat neck mouth lip tongue tooth
+eye eyelid lash brow face cheek jaw skull hair breath lung rib spine knee foot heel ankle belly womb
+vein pulse voice tear sweat scar wound bruise ache fever hunger thirst sleep dream
+
+# ---- Nouns: home and things made
+@n
+house home room door window roof floor ceiling stair hall kitchen bed pillow blanket sheet table chair
+cup bowl plate spoon knife fork jar bottle glass mirror lamp lantern candle wick match clock bell key
+lock box drawer cupboard shelf book page letter ink pen paper map photograph picture coin ring necklace
+thread needle string rope knot cloth silk wool linen coat dress shirt sleeve glove shoe boot hat veil
+ship boat sail anchor oar mast harbor train station church temple tower castle city town village
+street alley corner market bridge chimney fence garden well bucket ladder wheel cart bread milk honey
+wine water tea coffee sugar butter salt oil smoke soap dust broom basket cradle coffin grave stone
+crown sword shield arrow bow drum flute violin piano song hymn prayer psalm poem story name word
+
+# ---- Nouns: time, feeling and the unseen
+@n
+hour minute season spring summer autumn winter year century age memory childhood youth death birth
+silence echo whisper song music rhythm note chord noise sound
+love grief joy sorrow longing desire fear hope faith doubt mercy grace shame pride anger rage
+loneliness solitude wonder awe tenderness kindness cruelty patience courage wisdom madness peace
+ghost spirit soul angel god devil saint witch king queen prince princess child mother father daughter
+son sister brother lover stranger friend widow orphan beggar sailor soldier farmer hunter dancer
+singer thief mourner pilgrim traveler shepherd
+light dark darkness distance absence promise secret truth lie question answer
+
+# ---- Nouns and verbs both: words as natural one way as the other
+@n v
+dream rain snow light smoke glow wave dance cry whisper echo sigh kiss touch wound hope fear doubt love
+ache rest bloom blossom flood storm shadow murmur hum ring call roar thirst hunger drift
+
+# ---- Verbs
+@v
+burn shine flicker crack break weep breathe hold mend stitch knot weave thread root ripen rust pulse beat
+heave float sink swim dive climb wander walk run race fly rise set turn twist bend fold wait watch hate
+miss mourn grieve pray bless curse forgive forget remember drown fall spill sing
+carry gather scatter bury unearth kneel bow lean sway tremble shiver shudder quiver ache bleed heal
+burn smolder kindle ignite blaze flare dim fade vanish appear arrive leave return linger stay
+follow chase hunt find lose keep hide seek search open close lock unlock enter wake wash pour fill
+empty spill drink eat taste swallow feed starve sow reap plant harvest grow wither rot sleep wake
+listen hear see watch gaze stare glance blink weep laugh smile sing hum whistle call answer ask tell
+speak say whisper confess lie promise pray bless forgive forget remember know learn teach dream
+imagine believe wonder hold release let lift drop throw catch break shatter crack split tear mend
+sew stitch weave spin wind unwind tie bind loosen free cage open shut cover uncover shelter
+build ruin fall rise climb descend drift float sink drown swim wade cross pass wander roam travel
+journey leave arrive wait hesitate tremble surrender resist refuse believe belong become remain
+change turn return begin end vanish flicker glimmer glisten gleam shine glow darken brighten
+freeze thaw melt boil simmer steam
+
+# ---- Adjectives: colour and light
+@a
+red crimson scarlet blue azure indigo green emerald yellow golden gold silver white black grey gray
+pale dark bright brilliant dim dusky shadowy luminous radiant glowing gleaming shining shimmering
+faded rusted rusty copper amber violet purple rose pink ivory ashen milky clear opaque transparent
+
+# ---- Adjectives: touch, temperature, taste, sound
+@a
+cold cool warm hot frozen icy burning feverish wet damp dry soaked rough smooth soft hard sharp blunt
+jagged brittle tender raw bitter sweet sour salty bland heavy light hollow empty full thick thin
+quiet silent hushed loud still muted deaf blind numb
+
+# ---- Adjectives: age, size, place, mood
+@a
+old ancient young new early late last first final small tiny little vast huge wide narrow deep shallow
+high low tall short long distant near far lonely alone lost wild tame gentle fierce cruel kind holy
+sacred broken whole wounded open closed hidden secret strange familiar foreign wild sweet bitter
+tired weary restless sleepless patient hungry thirsty naked bare blind proud humble sad glad
+mournful sorrowful joyful grieving trembling shaking dying living dead alive endless eternal
+forgotten remembered unspoken unsaid invisible quiet slow quick sudden
+
+# ---- Adverbs
+@r
+slowly softly quietly gently suddenly barely nearly almost always never still again once twice
+forever away alone together deeply darkly brightly endlessly silently tenderly sadly

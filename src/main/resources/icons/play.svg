@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16">
+  <path fill="#ffef5e" d="M2.5 5.5H6.5A1 1 0 0 1 7.5 6.5V10.5A1 1 0 0 1 6.5 11.5H2.5A1 1 0 0 1 1.5 10.5V6.5A1 1 0 0 1 2.5 5.5Z"/>
+  <path fill="#fff9bf" d="M2.5 5.5H5.699999999999999L1.5 9.7V6.5A1 1 0 0 1 2.5 5.5Z"/>
+  <path d="M2.5 5.5H6.5A1 1 0 0 1 7.5 6.5V10.5A1 1 0 0 1 6.5 11.5H2.5A1 1 0 0 1 1.5 10.5V6.5A1 1 0 0 1 2.5 5.5Z" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3.5 9.5L4.5 7.5L5.5 9.5" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(12 11.5 7.5)">
+  <path fill="#ffbc44" d="M9.5 4.5H13.5A1 1 0 0 1 14.5 5.5V9.5A1 1 0 0 1 13.5 10.5H9.5A1 1 0 0 1 8.5 9.5V5.5A1 1 0 0 1 9.5 4.5Z"/>
+  <path fill="#ffdda1" d="M9.5 4.5H12.7L8.5 8.7V5.5A1 1 0 0 1 9.5 4.5Z"/>
+  <path d="M9.5 4.5H13.5A1 1 0 0 1 14.5 5.5V9.5A1 1 0 0 1 13.5 10.5H9.5A1 1 0 0 1 8.5 9.5V5.5A1 1 0 0 1 9.5 4.5Z" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.5 6.5V8.5H12.5" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

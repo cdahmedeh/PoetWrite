@@ -34,6 +34,10 @@ public final class PoetWriteApp {
     private PoetWriteApp() {}
 
     public static void main(String[] args) {
+        // On Windows, don't paint a window's background before Swing paints
+        // it: a popup resizing while results stream in would blink.
+        System.setProperty("sun.awt.noerasebackground", "true");
+
         // All Swing work happens on the Event Dispatch Thread, start-up too.
         SwingUtilities.invokeLater(() -> {
             Theme.install();

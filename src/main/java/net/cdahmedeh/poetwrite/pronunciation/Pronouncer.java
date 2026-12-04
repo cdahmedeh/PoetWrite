@@ -90,12 +90,12 @@ public final class Pronouncer {
                 all.computeIfAbsent(soundKey(List.of(phonemes)), k -> new ArrayList<>(2)).add(word);
             }
         });
-        Map<String, List<String>> shared = new HashMap<>();
-        all.forEach((key, words) -> {
-            if (words.size() > 1) shared.put(key, List.copyOf(words));
-        });
-        homophones = shared;
-        return shared;
+        // Words with no homophone stay in: an unknown spelling can still
+        // sound like one ("luv" like "love"), for spelling suggestions.
+        Map<String, List<String>> complete = new HashMap<>(all.size());
+        all.forEach((key, words) -> complete.put(key, List.copyOf(words)));
+        homophones = complete;
+        return complete;
     }
 
     private static String soundKey(List<String> phonemes) {

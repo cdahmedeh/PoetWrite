@@ -49,13 +49,14 @@ public final class PoemParser {
             List<Word> words = words(line);
 
             // A stanza is a run of lines with text. Any line without text
-            // (blank, or only notes and asides) ends it.
+            // (blank, or only notes and asides) ends it. A "//" comment line
+            // doesn't: it's a note beside the poem, not part of its shape.
             int lineStanza = -1;
             if (!words.isEmpty()) {
                 if (!previousHadText) stanza++;
                 lineStanza = stanza;
             }
-            previousHadText = !words.isEmpty();
+            if (!PoemLexer.isCommentLine(line)) previousHadText = !words.isEmpty();
 
             lines.add(new Line(index, line, words, lineStanza));
         }

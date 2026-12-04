@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ArchitectureTest {
 
     private static final Path SOURCES = Path.of("src/main/java/net/cdahmedeh/poetwrite");
-    private static final List<String> ENGINE = List.of("poem", "pronunciation", "analysis", "lexicon", "search", "file", "grammar");
+    private static final List<String> ENGINE = List.of("poem", "pronunciation", "analysis", "lexicon", "search", "file", "grammar", "spelling", "generate", "ai");
 
     @Test
     void engineDoesNotImportSwingOrAwt() throws IOException {

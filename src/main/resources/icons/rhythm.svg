@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" height="16" width="16">
+  <path d="M1.5 13.5H14.5" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#e3e3e3" d="M2.0 8.5H3.0A0.5 0.5 0 0 1 3.5 9.0V11.0A0.5 0.5 0 0 1 3.0 11.5H2.0A0.5 0.5 0 0 1 1.5 11.0V9.0A0.5 0.5 0 0 1 2.0 8.5Z"/>
+  <path d="M2.0 8.5H3.0A0.5 0.5 0 0 1 3.5 9.0V11.0A0.5 0.5 0 0 1 3.0 11.5H2.0A0.5 0.5 0 0 1 1.5 11.0V9.0A0.5 0.5 0 0 1 2.0 8.5Z" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#d480ff" d="M6.0 3.5H7.0A0.5 0.5 0 0 1 7.5 4.0V11.0A0.5 0.5 0 0 1 7.0 11.5H6.0A0.5 0.5 0 0 1 5.5 11.0V4.0A0.5 0.5 0 0 1 6.0 3.5Z"/>
+  <path d="M6.0 3.5H7.0A0.5 0.5 0 0 1 7.5 4.0V11.0A0.5 0.5 0 0 1 7.0 11.5H6.0A0.5 0.5 0 0 1 5.5 11.0V4.0A0.5 0.5 0 0 1 6.0 3.5Z" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#e3e3e3" d="M10.0 8.5H11.0A0.5 0.5 0 0 1 11.5 9.0V11.0A0.5 0.5 0 0 1 11.0 11.5H10.0A0.5 0.5 0 0 1 9.5 11.0V9.0A0.5 0.5 0 0 1 10.0 8.5Z"/>
+  <path d="M10.0 8.5H11.0A0.5 0.5 0 0 1 11.5 9.0V11.0A0.5 0.5 0 0 1 11.0 11.5H10.0A0.5 0.5 0 0 1 9.5 11.0V9.0A0.5 0.5 0 0 1 10.0 8.5Z" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#d480ff" d="M13.0 3.5H14.0A0.5 0.5 0 0 1 14.5 4.0V11.0A0.5 0.5 0 0 1 14.0 11.5H13.0A0.5 0.5 0 0 1 12.5 11.0V4.0A0.5 0.5 0 0 1 13.0 3.5Z"/>
+  <path d="M13.0 3.5H14.0A0.5 0.5 0 0 1 14.5 4.0V11.0A0.5 0.5 0 0 1 14.0 11.5H13.0A0.5 0.5 0 0 1 12.5 11.0V4.0A0.5 0.5 0 0 1 13.0 3.5Z" stroke="#191919" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

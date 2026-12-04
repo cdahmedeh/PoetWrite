@@ -72,6 +72,20 @@ final class Popups {
         return this;
     }
 
+    /**
+     * A bold heading for a group further down, across both columns, with
+     * a note beside it (HTML) or none: for a popup that's about more than
+     * one thing, like a word that's also part of a metaphor.
+     */
+    Popups subheading(String text, String note) {
+        if (gap && !rows.isEmpty()) rows.append("<tr><td height='").append(Theme.POPUP_SECTION_GAP).append("'></td><td></td></tr>");
+        gap = false;
+        rows.append("<tr><td colspan='2' nowrap><b>").append(escape(text)).append("</b>");
+        if (note != null) rows.append("&nbsp;&nbsp;").append(note);
+        rows.append("</td></tr>");
+        return this;
+    }
+
     /** A label and a short value on one line. The value is HTML; escape any user text in it. */
     Popups row(String label, String value) {
         return add(label, value);

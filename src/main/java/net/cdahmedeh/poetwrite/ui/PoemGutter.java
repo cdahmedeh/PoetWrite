@@ -208,6 +208,7 @@ public class PoemGutter extends JComponent {
         Element root = editor.getDocument().getDefaultRootElement();
         int caretLine = editor.getCaretLineNumber();
         int firstLine = Math.max(0, root.getElementIndex(editor.viewToModel2D(new Point(0, clip.y))));
+        int[] preview = editor.previewLines();
 
         for (int line = firstLine; line < root.getElementCount(); line++) {
             Rectangle2D row;
@@ -217,6 +218,11 @@ public class PoemGutter extends JComponent {
                 break;
             }
             if (row == null || row.getY() > clip.y + clip.height) break;
+            // Lines the wizard is only offering: their numbers faded, like their text.
+            if (preview != null && line >= preview[0] && line <= preview[1]) {
+                paintFaded(g2, line, row, metrics, columns, caretLine);
+                continue;
+            }
 
             int baseline = (int) row.getY() + metrics.getAscent();
 
@@ -247,6 +253,32 @@ public class PoemGutter extends JComponent {
                 g2.drawString(text, columns.syllables - metrics.stringWidth(text), baseline);
             }
         }
+    }
+
+    /** A previewed line's numbers, drawn and then faded with the editor's background. */
+    private void paintFaded(Graphics2D g2, int line, Rectangle2D row, FontMetrics metrics, Columns columns, int caretLine) {
+        int baseline = (int) row.getY() + metrics.getAscent();
+        int number = line < numbering.lines().size() ? numbering.lines().get(line).number() : 0;
+        if (number > 0) {
+            String text = String.valueOf(number);
+            g2.setColor(Theme.GUTTER_LINE_NUMBER);
+            g2.drawString(text, columns.number - metrics.stringWidth(text), baseline);
+            LineAnalysis info = analysis.find(line, editor.lineText(line));
+            if (info != null && info.hasRhyme()) {
+                String letter = info.letter();
+                int letterEnd = columns.rhyme + RHYME_LETTER_NUDGE - markWidth(metrics);
+                g2.setColor(Theme.rhymeColour(letter));
+                g2.drawString(letter, letterEnd - metrics.stringWidth(letter), baseline);
+            }
+            if (info != null && info.hasSyllables()) {
+                String text2 = String.valueOf(info.syllables());
+                g2.setColor(Theme.GUTTER_SYLLABLES);
+                g2.drawString(text2, columns.syllables - metrics.stringWidth(text2), baseline);
+            }
+        }
+        Color background = editor.getBackground();
+        g2.setColor(new Color(background.getRed(), background.getGreen(), background.getBlue(), Theme.PREVIEW_FADE));
+        g2.fillRect(0, (int) row.getY(), getWidth() - 1, (int) Math.ceil(row.getHeight()));
     }
 
     /**

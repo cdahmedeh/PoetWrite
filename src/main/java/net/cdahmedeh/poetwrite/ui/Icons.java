@@ -32,6 +32,13 @@ public final class Icons {
 
     public static Icon poemMenu() { return svg("poem.svg"); }
     public static Icon newPoem()  { return svg("new.svg"); }
+    public static Icon ai()       { return svg("ai.svg"); }
+    public static Icon preferences() { return svg("preferences.svg"); }
+
+    /** For the column of categories in the preferences. */
+    public static Icon aiLarge() {
+        return new FlatSVGIcon("icons/ai.svg", Theme.PREFS_ICON_SIZE, Theme.PREFS_ICON_SIZE);
+    }
     public static Icon open()     { return svg("open.svg"); }
     public static Icon save()     { return svg("save.svg"); }
     public static Icon saveAs()   { return svg("save-as.svg"); }

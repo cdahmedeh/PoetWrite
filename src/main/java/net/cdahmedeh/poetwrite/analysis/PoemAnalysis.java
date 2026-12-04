@@ -104,6 +104,8 @@ public record PoemAnalysis(List<LineAnalysis> lines) {
      * @param related      a few words linked to it in each way, for the meanings
      *                     shown: similar, opposite, broader... Links without any
      *                     are left out.
+     * @param misspelled   whether the spell checker doesn't know it; false if
+     *                     spelling wasn't checked
      */
     /**
      * Where a line sits among the poem's stanzas.
@@ -119,7 +121,7 @@ public record PoemAnalysis(List<LineAnalysis> lines) {
     public record WordAnalysis(String text, int start, int end, List<String> phonemes, Source source,
                                List<String> written, String respelling,
                                String tag, String partOfSpeech, String baseForm, List<Sense> meanings,
-                               List<String> homophones, Map<Link, List<String>> related) {
+                               List<String> homophones, Map<Link, List<String>> related, boolean misspelled) {
         public WordAnalysis {
             phonemes = List.copyOf(phonemes);
             written = List.copyOf(written);

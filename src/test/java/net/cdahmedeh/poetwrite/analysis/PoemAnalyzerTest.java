@@ -27,6 +27,7 @@ import net.cdahmedeh.poetwrite.poem.PoemParser;
 import net.cdahmedeh.poetwrite.pronunciation.Pronouncer;
 import net.cdahmedeh.poetwrite.grammar.PartOfSpeechTagger;
 import net.cdahmedeh.poetwrite.lexicon.Lexicon;
+import net.cdahmedeh.poetwrite.spelling.SpellChecker;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -111,6 +112,17 @@ class PoemAnalyzerTest {
         assertEquals("A B A B C D~ C D~ E F E F G H G H", scheme(analyze("hours.poem")));
         // "=": only the unstressed ending is the same (soulless / powerlessness).
         assertEquals("A= A= A= B~ B~ C C", scheme(analyze("ness.poem")));
+    }
+
+    @Test
+    void marksMisspelledWords() throws IOException {
+        PoemAnalysis analysis = PoemAnalyzer.analyze(PoemParser.parse(
+                "The moon was wierd and silver bright,\nWith Juliet o'er the nite [a note with typos: teh]\n"),
+                PRONOUNCER, null, null, SpellChecker.load());
+        List<String> misspelled = analysis.lines().stream().flatMap(line -> line.words().stream())
+                .filter(WordAnalysis::misspelled).map(WordAnalysis::text).toList();
+        // Names and poetic forms are fine; notes aren't the poem, so aren't checked.
+        assertEquals(List.of("wierd", "nite"), misspelled);
     }
 
     @Test

@@ -18,15 +18,19 @@
 
 package net.cdahmedeh.poetwrite.ui;
 
+import net.cdahmedeh.poetwrite.generate.WordBank;
+import net.cdahmedeh.poetwrite.grammar.Inflections;
 import net.cdahmedeh.poetwrite.grammar.PartOfSpeechTagger;
 import net.cdahmedeh.poetwrite.lexicon.Lexicon;
 import net.cdahmedeh.poetwrite.pronunciation.Pronouncer;
+import net.cdahmedeh.poetwrite.spelling.SpellChecker;
 
 import javax.swing.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /**
  * The one background thread. Everything slow runs here, one task at a
@@ -44,7 +48,15 @@ final class Worker {
      * What tasks get to work with. Any can be null: before it has loaded,
      * or if loading failed.
      */
-    record Tools(Pronouncer pronouncer, Lexicon lexicon, PartOfSpeechTagger tagger) {}
+    record Tools(Pronouncer pronouncer, Lexicon lexicon, PartOfSpeechTagger tagger, SpellChecker spelling,
+                 Supplier<WordBanks> words) {}
+
+    /**
+     * The generators' words: RiTa's dictionary and the evocative register.
+     * Either may be null if RiTa couldn't load.
+     */
+    record WordBanks(WordBank all, WordBank evocative) {}
+
 
     private final ExecutorService thread = Executors.newSingleThreadExecutor(runnable -> {
         Thread t = new Thread(runnable, "PoetWrite worker");
@@ -56,6 +68,7 @@ final class Worker {
     private Pronouncer pronouncer;
     private Lexicon lexicon;
     private PartOfSpeechTagger tagger;
+    private SpellChecker spelling;
 
     /** Loads the pronunciation data, the dictionary right after. */
     void loadPronunciation() {
@@ -69,9 +82,9 @@ final class Worker {
     }
 
     /**
-     * Loads the dictionary and the part-of-speech tagger (RiTa). Queued
-     * separately, so the first analysis can run between the loads and the
-     * gutter fills in sooner.
+     * Loads the dictionary, the spelling word list and the part-of-speech
+     * tagger (RiTa). Queued separately, so the first analysis can run
+     * between the loads and the gutter fills in sooner.
      *
      * @param onLoaded runs on the UI thread afterwards, loaded or not
      */
@@ -81,6 +94,11 @@ final class Worker {
                 lexicon = Lexicon.load();
             } catch (Exception | OutOfMemoryError e) {
                 failed("dictionary; autocomplete and meanings are off", e);
+            }
+            try {
+                spelling = SpellChecker.load();
+            } catch (Exception | OutOfMemoryError e) {
+                failed("spelling word list; spell checking is off", e);
             }
             try {
                 tagger = PartOfSpeechTagger.rita();
@@ -99,7 +117,7 @@ final class Worker {
      */
     <T> void run(Function<Tools, T> task, Consumer<T> onResult) {
         thread.execute(() -> {
-            T result = task.apply(new Tools(pronouncer, lexicon, tagger));
+            T result = task.apply(new Tools(pronouncer, lexicon, tagger, spelling, this::wordBanks));
             SwingUtilities.invokeLater(() -> onResult.accept(result));
         });
     }
@@ -107,5 +125,35 @@ final class Worker {
     private static void failed(String what, Throwable e) {
         System.err.println("PoetWrite couldn't load its " + what + ".");
         e.printStackTrace();
+    }
+
+    private WordBanks wordBanks;
+
+    /**
+     * The word banks, built the first time a generator asks: about a second,
+     * so not at startup. Runs on the worker thread, from a task's tools.
+     */
+    private WordBanks wordBanks() {
+        if (wordBanks == null) {
+            WordBank all = null, evocative = null;
+            if (pronouncer != null && tagger != null) {
+                WordBank.Inflector inflector = new WordBank.Inflector() {
+                    @Override public String plural(String noun) { return Inflections.plural(noun); }
+                    @Override public String thirdPerson(String verb) { return Inflections.thirdPerson(verb); }
+                    @Override public String past(String verb) { return Inflections.past(verb); }
+                    @Override public String gerund(String verb) { return Inflections.gerund(verb); }
+                };
+                try {
+                    all = WordBank.build(Inflections::forEachDictionaryWord, inflector, pronouncer, lexicon);
+                    evocative = WordBank.evocative(inflector, pronouncer, lexicon);
+                } catch (Exception | LinkageError e) {
+                    failed("word banks; generative writing is off", e);
+                }
+            }
+            // Not kept until RiTa has loaded, so a later ask tries again.
+            if (all == null && tagger == null) return new WordBanks(null, null);
+            wordBanks = new WordBanks(all, evocative);
+        }
+        return wordBanks;
     }
 }

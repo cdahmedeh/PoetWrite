@@ -18,6 +18,7 @@
 
 package net.cdahmedeh.poetwrite.ui;
 
+import net.cdahmedeh.poetwrite.ai.Reading;
 import net.cdahmedeh.poetwrite.analysis.FunctionWords;
 import net.cdahmedeh.poetwrite.analysis.PoemAnalysis;
 import net.cdahmedeh.poetwrite.analysis.PoemAnalysis.LineAnalysis;
@@ -30,12 +31,17 @@ import org.fife.ui.rsyntaxtextarea.Style;
 import org.fife.ui.rsyntaxtextarea.SyntaxScheme;
 import org.fife.ui.rsyntaxtextarea.Token;
 import org.fife.ui.rsyntaxtextarea.TokenMakerFactory;
+import org.fife.ui.rtextarea.RUndoManager;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.event.UndoableEditEvent;
+import javax.swing.text.AbstractDocument;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Element;
+import javax.swing.text.Highlighter;
+import javax.swing.text.JTextComponent;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.font.TextAttribute;
@@ -68,6 +74,19 @@ public class EditorArea extends RSyntaxTextArea {
     // again doesn't bring it back.
     private boolean prompting = true;
 
+    // Where the last typed text ended. The word ending there, with the caret
+    // still on it, is being typed: no spelling underline until it's done.
+    private int typedUpTo = -1;
+
+    // An edit shown in place, faded, while the wizard has it highlighted
+    // (see preview()). Null when none is.
+    private Edit preview;
+    // The caret and selection before it, to put back.
+    private int previewDot, previewMark;
+    // Making or taking back a preview: undo doesn't record it, and it doesn't
+    // count as typing.
+    private boolean quiet;
+
     public EditorArea() {
         super(ROWS, COLUMNS);
 
@@ -96,17 +115,34 @@ public class EditorArea extends RSyntaxTextArea {
         ToolTipManager.sharedInstance().registerComponent(this);
 
         getDocument().addDocumentListener(new DocumentListener() {
-            @Override public void insertUpdate(DocumentEvent e) { stopPrompting(); }
-            @Override public void removeUpdate(DocumentEvent e) {}
+            @Override public void insertUpdate(DocumentEvent e) {
+                if (quiet) return;
+                stopPrompting();
+                typedUpTo = e.getOffset() + e.getLength();
+            }
+            @Override public void removeUpdate(DocumentEvent e) { if (!quiet) typedUpTo = e.getOffset(); }
             @Override public void changedUpdate(DocumentEvent e) {}
         });
     }
 
     /**
-     * Shows the welcome prompt while the editor stays empty: for a new poem.
-     * Call after setting its text, which turns the prompt off.
+     * Call after loading a poem's text. Shows the welcome prompt while the
+     * editor stays empty, for a new poem (setting the text turned it off),
+     * and forgets where typing was: none of the loaded text is being typed.
      */
-    public void promptIfEmpty() {
+    /** Undo skips the edits that show and take back previews. */
+    @Override
+    protected RUndoManager createUndoManager() {
+        return new RUndoManager(this) {
+            @Override public void undoableEditHappened(UndoableEditEvent e) {
+                if (!quiet) super.undoableEditHappened(e);
+            }
+        };
+    }
+
+    public void poemLoaded() {
+        clearAnnotations();
+        typedUpTo = -1;
         prompting = getDocument().getLength() == 0;
         repaint();
     }
@@ -136,6 +172,10 @@ public class EditorArea extends RSyntaxTextArea {
         attributes.put(TextAttribute.POSTURE, TextAttribute.POSTURE_REGULAR);
         note.font = getFont().deriveFont(attributes);
 
+        // "//" comments: soft and italic, a note in the margin of the poem.
+        Style comment = scheme.getStyle(Token.COMMENT_EOL);
+        comment.foreground = Theme.SYNTAX_COMMENT;
+        comment.font = getFont().deriveFont(Font.ITALIC);
         repaint();
     }
 
@@ -151,7 +191,9 @@ public class EditorArea extends RSyntaxTextArea {
         Graphics2D g2 = (Graphics2D) g.create();
         try {
             paintRhymeUnderlines(g2);
-            if (prompting && getDocument().getLength() == 0) paintPrompt(g2);
+            paintSpellingUnderlines(g2);
+            if (preview != null) paintPreview(g2);
+            if (prompting && getDocument().getLength() == 0 && preview == null) paintPrompt(g2);
         } finally {
             g2.dispose();
         }
@@ -242,6 +284,365 @@ public class EditorArea extends RSyntaxTextArea {
         }
     }
 
+    /**
+     * A dotted line under each misspelled word, like a word processor's but
+     * quieter: faint red dots rather than a squiggle. Like the rhyme
+     * underlines, only on lines that match their analysis exactly, and not
+     * under the word being typed, whose last letter may still be coming.
+     */
+    private void paintSpellingUnderlines(Graphics2D g2) {
+        Rectangle clip = g2.getClipBounds();
+        if (clip == null) return;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+        g2.setColor(Theme.SPELLING_UNDERLINE);
+        int ascent = getFontMetrics(getFont()).getAscent();
+        int caret = getCaretPosition();
+
+        Element root = getDocument().getDefaultRootElement();
+        int first = root.getElementIndex(viewToModel2D(new Point(0, clip.y)));
+        int last = root.getElementIndex(viewToModel2D(new Point(0, clip.y + clip.height)));
+        for (int line = first; line <= last && line < root.getElementCount(); line++) {
+            LineAnalysis info = analysis.findExact(line, lineText(line));
+            if (info == null) continue;
+            int lineStart = root.getElement(line).getStartOffset();
+            for (WordAnalysis word : info.words()) {
+                if (!word.misspelled()) continue;
+                int start = lineStart + word.start(), end = lineStart + word.end();
+                if (caret == end && typedUpTo == end) continue;
+                boolean underRhyme = info.hasRhyme() && word.end() > info.rhyme().start();
+                try {
+                    Rectangle2D from = modelToView2D(start);
+                    Rectangle2D to = modelToView2D(end);
+                    if (from == null || to == null) continue;
+                    int y = (int) Math.round(from.getY()) + ascent + Theme.RHYME_UNDERLINE_GAP
+                            + (underRhyme ? Theme.SPELLING_UNDER_RHYME : 0);
+                    int endX = (int) Math.round(Math.abs(to.getY() - from.getY()) < 1 ? to.getX() : getWidth() - getMargin().right);
+                    for (int x = (int) Math.round(from.getX()); x < endX; x += Theme.SPELLING_DOT_SPACING) {
+                        g2.fillRect(x, y, 1, 1);
+                    }
+                } catch (BadLocationException e) {
+                    // The text moved under us; the next paint catches up.
+                }
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Previews: an edit shown in place, faded, before it's chosen
+
+    /**
+     * Shows an edit in the poem, faded, in place of any shown before. It's
+     * really in the document while it shows, so the gutter counts its
+     * syllables and the text after it moves down, but undo doesn't record
+     * it, and {@link #clearPreview()} puts back exactly what was there.
+     *
+     * @return whether it could: false if the text it changes has changed
+     */
+    boolean preview(Edit edit) {
+        if (edit != null && edit.equals(preview)) return true;
+        clearPreview();
+        if (edit == null || !reads(edit)) return false;
+        previewDot = getCaret().getDot();
+        previewMark = getCaret().getMark();
+        if (!quietly(edit.start(), edit.end() - edit.start(), edit.text())) return false;
+        preview = edit;
+        // The caret stays where it was in the poem.
+        int dot = previewDot <= edit.start() ? previewDot : edit.moved(previewDot);
+        quiet = true;
+        try {
+            setCaretPosition(Math.min(dot, getDocument().getLength()));
+        } finally {
+            quiet = false;
+        }
+        scrollToPreview();
+        repaint();
+        return true;
+    }
+
+    /** Takes back the edit being shown, if any, putting the poem and caret back as they were. */
+    void clearPreview() {
+        Edit shown = preview;
+        if (shown == null) return;
+        preview = null;
+        quietly(shown.start(), shown.text().length(), shown.expected());
+        int length = getDocument().getLength();
+        quiet = true;
+        try {
+            getCaret().setDot(Math.min(previewMark, length));
+            getCaret().moveDot(Math.min(previewDot, length));
+        } finally {
+            quiet = false;
+        }
+        repaint();
+    }
+
+    /** The edit being shown, or null. */
+    Edit previewing() {
+        return preview;
+    }
+
+    /** The first and last lines of the text being shown, or null. */
+    int[] previewLines() {
+        Edit shown = preview;
+        if (shown == null || shown.text().isEmpty()) return null;
+        Element root = getDocument().getDefaultRootElement();
+        int first = root.getElementIndex(shown.start());
+        // An insertion starting with a line break begins on the next line.
+        if (shown.text().startsWith("\n")) first++;
+        int last = root.getElementIndex(Math.max(shown.start(), shown.textEnd() - 1));
+        return first > last ? null : new int[]{first, last};
+    }
+
+    /**
+     * Makes an edit for good, as one edit that one undo takes back, with
+     * the caret where the edit says. Any preview is taken back first.
+     *
+     * @return whether it could: false if the text it changes has changed
+     */
+    boolean apply(Edit edit) {
+        clearPreview();
+        if (edit == null || !reads(edit)) return false;
+        int dot = getCaretPosition();
+        beginAtomicEdit();
+        try {
+            ((AbstractDocument) getDocument()).replace(edit.start(), edit.end() - edit.start(), edit.text(), null);
+        } catch (BadLocationException e) {
+            return false;
+        } finally {
+            endAtomicEdit();
+        }
+        setCaretPosition(Math.min(getDocument().getLength(),
+                edit.caret() == Edit.KEEP ? edit.moved(dot) : edit.start() + edit.caret()));
+        return true;
+    }
+
+    /** The edit being shown, on screen: from its first row to its last. */
+    Rectangle previewBounds() {
+        Edit shown = preview;
+        if (shown == null) return null;
+        try {
+            Rectangle2D from = modelToView2D(shown.start());
+            Rectangle2D to = modelToView2D(shown.textEnd());
+            if (from == null || to == null) return null;
+            int top = (int) from.getY(), bottom = (int) (to.getY() + to.getHeight());
+            return new Rectangle(0, top, getWidth(), Math.max(1, bottom - top));
+        } catch (BadLocationException e) {
+            return null;
+        }
+    }
+
+    private boolean reads(Edit edit) {
+        try {
+            return edit.end() <= getDocument().getLength()
+                    && getDocument().getText(edit.start(), edit.end() - edit.start()).equals(edit.expected());
+        } catch (BadLocationException e) {
+            return false;
+        }
+    }
+
+    /** Replaces text without undo recording it or it counting as typing. */
+    private boolean quietly(int start, int length, String text) {
+        quiet = true;
+        try {
+            ((AbstractDocument) getDocument()).replace(start, length, text, null);
+            return true;
+        } catch (BadLocationException e) {
+            return false;
+        } finally {
+            quiet = false;
+        }
+    }
+
+    private void scrollToPreview() {
+        Rectangle bounds = previewBounds();
+        if (bounds != null) scrollRectToVisible(new Rectangle(0, bounds.y, 1, bounds.height));
+    }
+
+    /**
+     * Fades the text of the edit being shown: the editor's background laid
+     * over it, half see-through, with a faint lavender wash, so it reads as
+     * a suggestion and not yet the poem.
+     */
+    private void paintPreview(Graphics2D g2) {
+        Edit shown = preview;
+        if (shown.text().isEmpty()) return;
+        try {
+            Rectangle2D from = modelToView2D(shown.start());
+            Rectangle2D to = modelToView2D(shown.textEnd());
+            if (from == null || to == null) return;
+            int left = getInsets().left, right = getWidth() - getInsets().right;
+            int h = (int) Math.ceil(from.getHeight());
+            int x0 = (int) from.getX(), y0 = (int) from.getY();
+            int x1 = (int) to.getX(), y1 = (int) to.getY();
+            List<Rectangle> rows = new ArrayList<>();
+            if (Math.abs(y1 - y0) < 1) {
+                rows.add(new Rectangle(x0, y0, Math.max(0, x1 - x0), h));
+            } else {
+                rows.add(new Rectangle(x0, y0, right - x0, h));
+                if (y1 > y0 + h) rows.add(new Rectangle(left, y0 + h, right - left, y1 - y0 - h));
+                rows.add(new Rectangle(left, y1, Math.max(0, x1 - left), (int) Math.ceil(to.getHeight())));
+            }
+            Color background = getBackground();
+            for (Rectangle r : rows) {
+                g2.setColor(new Color(background.getRed(), background.getGreen(), background.getBlue(), Theme.PREVIEW_FADE));
+                g2.fill(r);
+                g2.setColor(Theme.PREVIEW_WASH);
+                g2.fill(r);
+            }
+        } catch (BadLocationException e) {
+            // The text moved under us; the next paint catches up.
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Annotations: devices the AI reads in the poem
+
+    // The annotations' highlights, so they can be found and cleared, and
+    // which model read them.
+    private final List<Object> annotations = new ArrayList<>();
+    private String reader;
+    private Reading.Finding emphasised;
+
+    /**
+     * Marks devices found in the poem: each finding on the words it quotes,
+     * drawn by its kind ({@link Theme#annotation}). They stay on their words
+     * as the poem is edited. Replaces any shown before.
+     *
+     * @param reader which model read them, for the hover
+     */
+    void setAnnotations(List<Reading.Spot> spots, String reader) {
+        clearAnnotations();
+        this.reader = reader;
+        int length = getDocument().getLength();
+        for (Reading.Spot spot : spots) {
+            if (spot.start() < 0 || spot.end() > length || spot.end() <= spot.start()) continue;
+            try {
+                annotations.add(getHighlighter().addHighlight(spot.start(), spot.end(), new AnnotationPainter(spot.finding())));
+            } catch (BadLocationException e) {
+                // Not there any more; leave it out.
+            }
+        }
+        repaint();
+    }
+
+    void clearAnnotations() {
+        for (Object tag : annotations) getHighlighter().removeHighlight(tag);
+        annotations.clear();
+        emphasised = null;
+        repaint();
+    }
+
+    boolean hasAnnotations() {
+        return !annotations.isEmpty();
+    }
+
+    /** Draws one finding more strongly, and scrolls to it: the one highlighted in the wizard. Null for none. */
+    void emphasise(Reading.Finding finding) {
+        emphasised = finding;
+        for (Object tag : annotations) {
+            if (tag instanceof Highlighter.Highlight h && h.getPainter() instanceof AnnotationPainter p && p.finding == finding) {
+                try {
+                    Rectangle2D at = modelToView2D(h.getStartOffset());
+                    if (at != null) scrollRectToVisible(at.getBounds());
+                } catch (BadLocationException e) {
+                    // Gone; nothing to show.
+                }
+            }
+        }
+        repaint();
+    }
+
+    /** The findings marked at a point, for the hover. */
+    private List<Reading.Finding> annotationsAt(Point point) {
+        List<Reading.Finding> out = new ArrayList<>();
+        if (annotations.isEmpty()) return out;
+        int offset = viewToModel2D(point);
+        for (Highlighter.Highlight h : getHighlighter().getHighlights()) {
+            if (h.getPainter() instanceof AnnotationPainter p && offset >= h.getStartOffset() && offset < h.getEndOffset()
+                    && isOver(point, h.getStartOffset(), h.getEndOffset())) {
+                out.add(p.finding);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Draws one finding by its kind: a soft wash behind the words, a dashed
+     * or dotted line under them, or a thin box around them. Swing paints it
+     * behind the text, so the words stay as they are.
+     */
+    private final class AnnotationPainter implements Highlighter.HighlightPainter {
+        final Reading.Finding finding;
+
+        AnnotationPainter(Reading.Finding finding) {
+            this.finding = finding;
+        }
+
+        @Override
+        public void paint(Graphics g, int p0, int p1, Shape bounds, JTextComponent c) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            try {
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Theme.Annotation look = Theme.annotation(finding.category());
+                boolean strong = finding == emphasised;
+                int ascent = getFontMetrics(getFont()).getAscent();
+                for (Rectangle r : rows(p0, p1)) {
+                    switch (look.style()) {
+                        case WASH -> {
+                            g2.setColor(strong ? look.strong() : look.colour());
+                            g2.fillRoundRect(r.x - 1, r.y + 1, r.width + 2, r.height - 2, 6, 6);
+                        }
+                        case BOX -> {
+                            g2.setColor(strong ? look.strong() : look.colour());
+                            g2.setStroke(new BasicStroke(strong ? 2f : 1.2f));
+                            g2.drawRoundRect(r.x - 2, r.y + 1, r.width + 3, r.height - 3, 6, 6);
+                        }
+                        case DASHED, DOTTED -> {
+                            float[] dash = look.style() == Theme.AnnotationStyle.DASHED ? new float[]{4f, 3f} : new float[]{1.5f, 2.5f};
+                            g2.setColor(strong ? look.strong() : look.colour());
+                            g2.setStroke(new BasicStroke(strong ? 2.5f : 1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1f, dash, 0f));
+                            int y = r.y + ascent + Theme.RHYME_UNDERLINE_GAP + Theme.ANNOTATION_UNDERLINE_GAP;
+                            g2.drawLine(r.x, y, r.x + r.width, y);
+                            if (strong) {
+                                g2.setColor(look.wash());
+                                g2.fillRoundRect(r.x - 1, r.y + 1, r.width + 2, r.height - 2, 6, 6);
+                            }
+                        }
+                    }
+                }
+            } finally {
+                g2.dispose();
+            }
+        }
+    }
+
+    /** The rows a range of text covers on screen, each as a rectangle around its part of the text. */
+    private List<Rectangle> rows(int from, int to) {
+        List<Rectangle> out = new ArrayList<>();
+        try {
+            int at = from;
+            while (at < to) {
+                Rectangle2D start = modelToView2D(at);
+                if (start == null) break;
+                int rowEnd = javax.swing.text.Utilities.getRowEnd(this, at);
+                if (rowEnd < at) break;
+                int end = Math.min(to, rowEnd + 1);
+                // A row ends with its last character or the newline after it.
+                Rectangle2D stop = modelToView2D(end);
+                double right = stop != null && Math.abs(stop.getY() - start.getY()) < 1 ? stop.getX()
+                        : modelToView2D(Math.max(at, end - 1)).getX() + getFontMetrics(getFont()).charWidth('m');
+                out.add(new Rectangle((int) start.getX(), (int) start.getY(), (int) Math.max(1, right - start.getX()),
+                        (int) Math.ceil(start.getHeight())));
+                at = end;
+                // Skip a newline at the end of a row.
+                if (at < to && getDocument().getText(at, 1).equals("\n")) at++;
+            }
+        } catch (BadLocationException e) {
+            // The text moved; the next paint catches up.
+        }
+        return out;
+    }
+
     // -------------------------------------------------------------------------
     // Word hover popup
 
@@ -273,11 +674,33 @@ public class EditorArea extends RSyntaxTextArea {
      */
     @Override
     public String getToolTipText(MouseEvent event) {
+        List<Reading.Finding> found = annotationsAt(event.getPoint());
         WordAnalysis word = wordAt(event.getPoint());
-        if (word == null) return null;
+        if (word == null && found.isEmpty()) return null;
 
-        Popups popup = new Popups().heading(word.text(),
-                word.partOfSpeech() == null ? null : Popups.escape(word.partOfSpeech()));
+        Popups popup = new Popups();
+        // What the AI read here first: it's why the words are marked.
+        if (!found.isEmpty()) {
+            for (Reading.Finding f : found) {
+                Theme.Annotation look = Theme.annotation(f.category());
+                popup.subheading(Strings.READING_POSSIBLE.formatted(f.device()), Popups.coloured("\u25A0", look.strong()))
+                        .wrapped(Strings.READING_SAYS, Popups.escape(f.says()))
+                        .wrapped(Strings.READING_WORDS, Popups.escape("\u201C" + f.quote() + "\u201D"))
+                        .section();
+            }
+            popup.paragraph(Popups.grey(Popups.escape(Strings.READING_CAVEAT.formatted(reader == null ? "The AI" : reader))));
+            if (word == null) return popup.build();
+            popup.section().subheading(word.text(), word.partOfSpeech() == null ? null
+                    : Popups.grey("<i>" + Popups.escape(word.partOfSpeech()) + "</i>"));
+        } else {
+            popup.heading(word.text(), word.partOfSpeech() == null ? null : Popups.escape(word.partOfSpeech()));
+        }
+
+        // Misspelled: say so first, with where the suggestions are.
+        if (word.misspelled()) {
+            popup.wrapped(Strings.HOVER_SPELLING, Popups.coloured(Popups.escape(Strings.HOVER_NOT_IN_DICTIONARY),
+                    Theme.SPELLING_TEXT)).section();
+        }
 
         // Over the underlined letters: how the line rhymes first, as in the gutter.
         LineAnalysis rhyming = rhymeAt(event.getPoint());

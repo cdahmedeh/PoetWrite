@@ -91,7 +91,7 @@ final class AnalysisRunner {
         long request = ++latestRequest;
         worker.run(
                 tools -> PoemAnalyzer.analyze(PoemParser.parse(snapshot),
-                        tools.pronouncer(), tools.tagger(), tools.lexicon()),
+                        tools.pronouncer(), tools.tagger(), tools.lexicon(), tools.spelling()),
                 analysis -> {
                     if (request != latestRequest) return;
                     latest = analysis;

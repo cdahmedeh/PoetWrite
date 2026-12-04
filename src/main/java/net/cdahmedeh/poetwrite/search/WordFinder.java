@@ -56,9 +56,10 @@ public final class WordFinder {
 
     /** The ways to find words, in the order the wizard lists them. */
     public enum Kind {
-        SAME_MEANING(Link.SAME_MEANING), OPPOSITE(Link.OPPOSITE), BROADER(Link.BROADER),
+        SAME_MEANING(Link.SAME_MEANING), SHORTER(null), LONGER(null), OPPOSITE(Link.OPPOSITE), BROADER(Link.BROADER),
         NARROWER(Link.NARROWER), PARTS(Link.PARTS), WHOLES(Link.WHOLES), ASSOCIATED(Link.ASSOCIATED),
-        SOUNDS_THE_SAME(null), SOUNDS_LIKE(null);
+        SOUNDS_THE_SAME(null), SOUNDS_LIKE(null), SAME_VOWEL(null), SAME_CONSONANTS(null),
+        FORMS(null), ANAGRAMS(null), HIDDEN(null);
 
         /** The dictionary link, or null for the kinds found by sound. */
         public final Link link;
@@ -120,6 +121,13 @@ public final class WordFinder {
         return switch (kind) {
             case SOUNDS_THE_SAME -> soundsTheSame(word, lexicon, pronouncer, limit);
             case SOUNDS_LIKE -> soundsLike(word, lexicon, pronouncer, limit);
+            case SHORTER -> WordPlay.sameMeaningLength(word, true, lexicon, pronouncer, limit);
+            case LONGER -> WordPlay.sameMeaningLength(word, false, lexicon, pronouncer, limit);
+            case SAME_VOWEL -> WordPlay.sameVowel(word, lexicon, pronouncer, limit);
+            case SAME_CONSONANTS -> WordPlay.sameConsonants(word, lexicon, pronouncer, limit);
+            case FORMS -> WordPlay.forms(word, lexicon, pronouncer, limit);
+            case ANAGRAMS -> WordPlay.anagrams(word, lexicon, pronouncer, limit);
+            case HIDDEN -> WordPlay.hidden(word, lexicon, pronouncer, limit);
             default -> byMeaning(word, kind.link, lexicon, pronouncer, limit);
         };
     }

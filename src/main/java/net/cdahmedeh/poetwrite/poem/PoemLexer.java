@@ -33,6 +33,8 @@ import java.util.List;
  *   text    anything outside brackets or parentheses
  *   [note]  a comment, ignored completely
  *   (aside) background lyrics, highlighted but left out of analysis
+ *   // ...  a comment to the end of the line: a reader's note about the
+ *           poem, like the one "explain the poem" writes at the top
  * </pre>
  *
  * How it handles mistakes:
@@ -52,7 +54,7 @@ public final class PoemLexer {
     private PoemLexer() {}
 
     /** Which part of the line a token is in. */
-    public enum Region { TEXT, NOTE, ASIDE }
+    public enum Region { TEXT, NOTE, ASIDE, COMMENT }
 
     /** What a token is. OPEN and CLOSE are the brackets and parentheses themselves. */
     public enum Kind { WORD, PUNCTUATION, SPACE, OPEN, CLOSE, ERROR }
@@ -75,6 +77,13 @@ public final class PoemLexer {
 
         while (i < length) {
             char c = line.charAt(i);
+
+            // "//" in the text starts a comment that runs to the end of the line.
+            if (region == Region.TEXT && c == '/' && i + 1 < length && line.charAt(i + 1) == '/') {
+                tokens.add(new Token(Kind.OPEN, Region.COMMENT, i, i + 2));
+                if (i + 2 < length) tokens.add(new Token(Kind.PUNCTUATION, Region.COMMENT, i + 2, length));
+                break;
+            }
 
             // Openers and closers.
             if (region == Region.TEXT && (c == '[' || c == '(')) {
@@ -117,6 +126,13 @@ public final class PoemLexer {
             }
         }
         return tokens;
+    }
+
+    /** Whether a line is only a "//" comment, maybe after spaces. */
+    public static boolean isCommentLine(CharSequence line) {
+        int i = 0;
+        while (i < line.length() && isSpace(line.charAt(i))) i++;
+        return i + 1 < line.length() && line.charAt(i) == '/' && line.charAt(i + 1) == '/';
     }
 
     /**

@@ -34,6 +34,7 @@ import javax.swing.text.Segment;
  *   [ ] ( )           SEPARATOR                    grey
  *   note content      COMMENT_MULTILINE            blue-grey, semibold
  *   aside content     LITERAL_STRING_DOUBLE_QUOTE  green
+ *   // and a comment  COMMENT_EOL                  soft grey, italic
  *   words             IDENTIFIER                   editor text colour
  *   punctuation       OPERATOR                     muted red-brown
  *   errors            ERROR_CHAR                   RSyntaxTextArea's default
@@ -65,12 +66,14 @@ public class PoemTokenMaker extends AbstractTokenMaker {
     }
 
     private static int typeOf(PoemLexer.Token token) {
+        if (token.region() == PoemLexer.Region.COMMENT) return Token.COMMENT_EOL;
         if (token.kind() == PoemLexer.Kind.OPEN || token.kind() == PoemLexer.Kind.CLOSE) {
             return Token.SEPARATOR;
         }
         return switch (token.region()) {
             case NOTE -> Token.COMMENT_MULTILINE;
             case ASIDE -> Token.LITERAL_STRING_DOUBLE_QUOTE;
+            case COMMENT -> Token.COMMENT_EOL;
             case TEXT -> switch (token.kind()) {
                 case WORD -> Token.IDENTIFIER;
                 case PUNCTUATION -> Token.OPERATOR;

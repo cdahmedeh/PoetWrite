@@ -37,6 +37,7 @@ import net.cdahmedeh.poetwrite.poem.Poem;
 import net.cdahmedeh.poetwrite.poem.Poem.Line;
 import net.cdahmedeh.poetwrite.poem.Poem.Word;
 import net.cdahmedeh.poetwrite.pronunciation.Pronouncer;
+import net.cdahmedeh.poetwrite.spelling.SpellChecker;
 import net.cdahmedeh.poetwrite.pronunciation.Pronunciation;
 import net.cdahmedeh.poetwrite.pronunciation.SpellingAligner;
 import net.cdahmedeh.poetwrite.pronunciation.Syllables;
@@ -85,6 +86,17 @@ public final class PoemAnalyzer {
      * @param lexicon    null to leave out meanings
      */
     public static PoemAnalysis analyze(Poem poem, Pronouncer pronouncer, PartOfSpeechTagger tagger, Lexicon lexicon) {
+        return analyze(poem, pronouncer, tagger, lexicon, null);
+    }
+
+    /**
+     * @param pronouncer null to number lines only
+     * @param tagger     null to leave out parts of speech
+     * @param lexicon    null to leave out meanings
+     * @param spelling   null to leave out spell checking
+     */
+    public static PoemAnalysis analyze(Poem poem, Pronouncer pronouncer, PartOfSpeechTagger tagger, Lexicon lexicon,
+                                       SpellChecker spelling) {
         Map<String, String[]> tags = tagger == null ? Map.of() : tag(poem, tagger);
         List<Ending> endings = new ArrayList<>();
         int[] syllables = new int[poem.lines().size()];
@@ -100,7 +112,8 @@ public final class PoemAnalyzer {
                     if (p == null) continue;
                     count += p.syllables();
                     String[] tag = tags.get(line.index() + ":" + w);
-                    words.get(line.index()).add(describe(word, p, tag, lexicon, pronouncer));
+                    boolean misspelled = spelling != null && !spelling.isCorrectInPoem(word.text(), w == 0, pronouncer, lexicon);
+                    words.get(line.index()).add(describe(word, p, tag, lexicon, pronouncer, misspelled));
                 }
                 syllables[line.index()] = count;
 
@@ -146,7 +159,7 @@ public final class PoemAnalyzer {
      * @param tag its tag and the next token's, or null
      */
     private static WordAnalysis describe(Word word, Pronunciation pronunciation, String[] tag, Lexicon lexicon,
-                                         Pronouncer pronouncer) {
+                                         Pronouncer pronouncer, boolean misspelled) {
         List<List<String>> split = Syllables.split(pronunciation.phonemes());
 
         String code = tag == null ? null : tag[0];
@@ -185,7 +198,7 @@ public final class PoemAnalyzer {
                 pronunciation.phonemes(), pronunciation.source(),
                 Syllables.written(word.text(), pronunciation.phonemes(), split),
                 Syllables.respell(split),
-                code, label, baseForm, meanings, homophones, related);
+                code, label, baseForm, meanings, homophones, related, misspelled);
     }
 
     /**

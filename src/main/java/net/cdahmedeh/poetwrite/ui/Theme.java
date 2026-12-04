@@ -78,6 +78,44 @@ public final class Theme {
     public static final Color SYNTAX_NOTE = new Color(0x7F8C99);         // [notes], semibold
     public static final Color SYNTAX_ASIDE = new Color(0x5D7A5E);        // (asides)
     public static final Color SYNTAX_BRACKET = new Color(0x9E9E9E);      // the [ ] ( ) themselves
+    // Devices the AI reads in the poem (see EditorArea.setAnnotations): how
+    // each kind is drawn. Washes are behind the words; lines under them, a
+    // little below the rhyme underline; a box around them for a turn.
+    public enum AnnotationStyle { WASH, DASHED, DOTTED, BOX }
+
+    /** How one kind of device is drawn: its colour, stronger when it's the one highlighted in the wizard. */
+    public record Annotation(AnnotationStyle style, Color colour, Color strong, Color wash) {}
+
+    public static final int ANNOTATION_UNDERLINE_GAP = 2;
+
+    private static Annotation annotation(AnnotationStyle style, int rgb) {
+        Color c = new Color(rgb);
+        int alpha = style == AnnotationStyle.WASH ? 70 : 210;
+        return new Annotation(style, new Color(c.getRed(), c.getGreen(), c.getBlue(), alpha), c.darker(),
+                new Color(c.getRed(), c.getGreen(), c.getBlue(), 45));
+    }
+
+    private static final java.util.Map<net.cdahmedeh.poetwrite.ai.Reading.Category, Annotation> ANNOTATIONS = java.util.Map.of(
+            net.cdahmedeh.poetwrite.ai.Reading.Category.COMPARISON, annotation(AnnotationStyle.WASH, 0xA599B8),   // lavender
+            net.cdahmedeh.poetwrite.ai.Reading.Category.PERSON, annotation(AnnotationStyle.WASH, 0xB68AA7),       // mauve
+            net.cdahmedeh.poetwrite.ai.Reading.Category.IMAGERY, annotation(AnnotationStyle.WASH, 0x799F8D),      // sea green
+            net.cdahmedeh.poetwrite.ai.Reading.Category.CONTRAST, annotation(AnnotationStyle.WASH, 0xB6A78A),     // sand
+            net.cdahmedeh.poetwrite.ai.Reading.Category.EMPHASIS, annotation(AnnotationStyle.WASH, 0xB78A8E),     // dusty rose
+            net.cdahmedeh.poetwrite.ai.Reading.Category.SYMBOL, annotation(AnnotationStyle.DASHED, 0x8295B0),     // slate blue
+            net.cdahmedeh.poetwrite.ai.Reading.Category.SOUND, annotation(AnnotationStyle.DOTTED, 0xAFA679),      // olive gold
+            net.cdahmedeh.poetwrite.ai.Reading.Category.TURN, annotation(AnnotationStyle.BOX, 0x759595),          // teal
+            net.cdahmedeh.poetwrite.ai.Reading.Category.OTHER, annotation(AnnotationStyle.DASHED, 0xA0A0A0));     // grey
+
+    public static Annotation annotation(net.cdahmedeh.poetwrite.ai.Reading.Category category) {
+        return ANNOTATIONS.get(category);
+    }
+
+    // Text the wizard is offering, shown in the poem before it's chosen: the
+    // editor's background over it at this alpha, then a faint lavender wash.
+    public static final int PREVIEW_FADE = 120;
+    public static final Color PREVIEW_WASH = new Color(165, 153, 184, 22);
+
+    public static final Color SYNTAX_COMMENT = new Color(0x9A93A6);      // // comments, italic: a soft lavender grey
 
     // Gutter ------------------------------------------------------------------
 
@@ -107,6 +145,14 @@ public final class Theme {
     public static final float RHYME_UNDERLINE_THICKNESS = 1.5f;
     public static final int RHYME_UNDERLINE_GAP = 3;
 
+    // Dotted underline under misspelled words: a faint red, one dot every
+    // SPELLING_DOT_SPACING pixels. Under a rhyme underline it moves down by
+    // SPELLING_UNDER_RHYME so the two don't touch.
+    public static final Color SPELLING_UNDERLINE = new Color(0xE3A3A3);
+    public static final Color SPELLING_TEXT = new Color(0xB07070);   // "Not in the dictionary" in popups
+    public static final int SPELLING_DOT_SPACING = 2;
+    public static final int SPELLING_UNDER_RHYME = 3;
+
     // Hover popups ------------------------------------------------------------
 
     public static final Color POPUP_BACKGROUND = new Color(0xFFFFFD);    // warm off-white
@@ -128,9 +174,18 @@ public final class Theme {
     // Autocomplete wizard (Ctrl+Space) -------------------------------------------
 
     public static final int WIZARD_PANE_WIDTH = 160;
-    public static final int WIZARD_PANE_HEIGHT = 220;
+    public static final int WIZARD_WIDE_PANE_WIDTH = 300;     // generated lines
+    public static final int WIZARD_WRITING_PANE_WIDTH = 240;  // a topic, a question: a few words typed
+    public static final int WIZARD_SEPARATOR_HEIGHT = 9;
+    public static final int WIZARD_SCREEN_MARGIN = 80;        // the wizard keeps this much of the screen's width free
+    public static final int WIZARD_PANE_HEIGHT = 288;     // the first pane's rows, without scrolling
     public static final int WIZARD_PREVIEW_WIDTH = 280;
-    public static final int WIZARD_PREVIEW_VALUE_WIDTH = 135;
+    // Widths inside the preview's HTML are CSS pixels, which Swing draws 1.3
+    // screen pixels wide. The preview's text is held to the box (280 less
+    // its 20 of padding: 200 x 1.3 = 260); a wrapped value gets what's left
+    // after the widest label, "Pronunciation" (120 x 1.3 = 156).
+    public static final int WIZARD_PREVIEW_TEXT_WIDTH = 200;
+    public static final int WIZARD_PREVIEW_VALUE_WIDTH = 120;
     public static final int WIZARD_FONT_SIZE = EDITOR_FONT_SIZE - 2;
 
     public static final Color WIZARD_BORDER = new Color(0xECECE0);        // one 1px line between boxes
@@ -140,6 +195,8 @@ public final class Theme {
     public static final Color WIZARD_TEXT = EDITOR_TEXT;
     public static final Color WIZARD_MUTED_TEXT = new Color(0x8A8A8A);    // slant rhymes
     public static final Color WIZARD_STATUS_TEXT = new Color(150, 150, 150); // "Searching...", "no rhymes found"
+    public static final Color WIZARD_STATUS_ACCENT = new Color(0x8E7FB0);  // "Press Enter to load Gemma": a deeper lavender
+    public static final Color WIZARD_HINT_TEXT = new Color(0xA8A2B4);     // "Enter to apply · Esc to discard"
     public static final Color WIZARD_DETAIL_TEXT = new Color(0xA0A0A0);   // "2~" after a suggestion
 
     public static final int WIZARD_ICON_SIZE = 16;
@@ -171,6 +228,29 @@ public final class Theme {
      * Sets up FlatLaf and its overrides. Call once, on the Event Dispatch
      * Thread, before creating any window.
      */
+    // Preferences window, laid out like qBittorrent's options ------------------
+
+    public static final Dimension PREFS_SIZE = new Dimension(780, 620);
+    public static final Dimension PREFS_MINIMUM_SIZE = new Dimension(560, 400);
+    public static final int PREFS_GAP = 10;                 // around the window's edge, between its parts
+    public static final int PREFS_COLUMN_WIDTH = 104;       // the categories down the left
+    public static final int PREFS_ICON_SIZE = 32;
+    public static final int PREFS_BUTTON_WIDTH = 88;        // OK, Cancel, Apply
+    public static final int PREFS_GROUP_GAP = 12;           // between groups
+    public static final int PREFS_LINE_GAP = 6;             // a pause within a group
+    public static final int PREFS_INDENT = 26;              // fields under the option they belong to
+    public static final int PREFS_GROUP_ARC = 8;
+    public static final Color PREFS_FRAME = new Color(0xD5D5D5);
+    public static final Color PREFS_PAGE_BACKGROUND = new Color(0xFBFBFB);
+    public static final Color PREFS_GROUP_BACKGROUND = new Color(0xF3F2F4);
+    public static final Color PREFS_GROUP_BORDER = new Color(0xE1DFE4);
+    public static final Color PREFS_HEADING = new Color(0x3A3A3A);
+    public static final Color PREFS_NOTE = new Color(0x7A7A7A);
+    public static final Color PREFS_PROBLEM = new Color(0xB05A5A);
+    public static final Color PREFS_LINK = new Color(0x4A6FA5);
+    public static final Color PREFS_SELECTION = new Color(0x8E7FB0);   // a deeper lavender, rhyme group A's
+    public static final Color PREFS_SELECTION_TEXT = Color.WHITE;
+
     public static void install() {
         FlatLightLaf.setup();
 
